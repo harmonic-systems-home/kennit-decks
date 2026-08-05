@@ -3,14 +3,30 @@
 Build the US-States image-reveal deck from the map-generation-toolset.
 
 Re-runnable: as `maptool` evolves, re-run this to regenerate all maps and repackage
-a fresh `.kennitdeck`. For each of the 50 states it renders TWO maps with maptool:
+a fresh `.kennitdeck`. For each of the 50 states it makes ONE maptool render that
+emits TWO files:
 
-  * prompt  — clean relief map, no capital, no legend, no state label (guess it)
-  * reveal  — same map WITH the capital starred and the legend cartouche
+  * base     — clean relief map, no capital, no cities, no state label (guess it)
+  * overlay  — a transparent image carrying only the starred capital and the three
+               largest cities, the same size as the base
 
 then packages a `.kennitdeck` flagged `imageReveal: true`, where each subject is a
-state (displayName = state name) with [prompt, reveal] as its two photos. In the app,
-the first photo is shown as the prompt and the second on reveal (PRD §5.2 variant).
+state (displayName = state name) with [base, overlay] as its two photos. In the app,
+the first photo is shown as the prompt and the second on reveal (PRD §5.2 variant) —
+and `ReviewView.cardImage` composites rather than swaps when the second photo has an
+alpha channel, so the shared pixels ship once instead of twice.
+
+**Why one render and not two.** maptool solves label placement for the whole set at
+once, so asking for the capital moves and drops other labels: rendering Ohio with and
+without `--capital` at otherwise identical settings changed 33 distinct regions of the
+image, one of them 240 px from the capital. Two runs cannot be assumed to align, and a
+reveal that shifts under the answer is worse than no reveal. `--overlay-layers` solves
+the layout once with the marks present and then writes them to their own canvas, so the
+overlay composited over the base is exactly the un-split render.
+
+The price, which is deliberate: the base's context labels are placed as though the
+marks were drawn, so a base map can drop a neighbour label it would otherwise have
+kept. Alignment is worth more than that label.
 
 Usage:
   python3 states-deck/build_states_deck.py
@@ -28,16 +44,18 @@ Constant maptool flags (`BASE_FLAGS` — every render, prompt and reveal alike):
                         the room the --context labels get placed in: at the 0.02
                         default they have nowhere to go and get dropped.
 
+  --capital, --cities 3 the answer marks (`MARK_FLAGS`). Both name places, and a
+                        place name identifies the state outright, so neither may
+                        appear on the base map — `--overlay-layers capital,cities`
+                        is what keeps them off it.
+
 Varying per render:
   --subdivision CODE    the state
   --bathymetry          ocean-coastal states only (`COASTAL`). It renders the sea
                         floor, but it also pins the colour ramp's floor to sea
                         level — which on a landlocked state just washes the
                         terrain out, so those render without it.
-  --capital, --cities 3 reveal map only (`REVEAL_FLAGS`). Both name places, and a
-                        place name identifies the state outright, so neither may
-                        appear on the prompt.
-  --width / --font-scale / --out / --quiet
+  --width / --font-scale / --out / --overlay-out / --quiet
 
 Requires: the `maptool` conda env (GDAL stack), `cwebp` (libwebp), and macOS `sips`
 (for image dimensions). The map
@@ -92,17 +110,20 @@ STATES = [
     ("WI", "Wisconsin", "Madison"), ("WY", "Wyoming", "Cheyenne"),
 ]
 
-# Shared maptool flags for both prompt and reveal; see the module docstring for what
-# each one is doing. The reveal adds --capital, coastal states add --bathymetry.
-# Tuned for legibility at the app's display size: no counties (too cluttered at this
-# size), no legend (the app overlays the state name), larger fonts.
+# maptool flags for the render; see the module docstring for what each one is doing.
+# Coastal states add --bathymetry. Tuned for legibility at the app's display size: no
+# counties (too cluttered at this size), no legend (the app overlays the state name),
+# larger fonts.
 BASE_FLAGS = ["--country", "US", "--style", "relief", "--context",
               "--exaggeration", "10", "--view-pad", "0.15"]
 
-# Reveal-only. `--cities` names the largest cities, and a city name gives the state
-# away outright — "Columbus" or "Cleveland" on a map you're meant to guess is the
-# answer, not a clue. Same reason `--capital` is reveal-only.
-REVEAL_FLAGS = ["--capital", "--cities", "3"]
+# The answer marks. `--cities` names the largest cities, and a city name gives the
+# state away outright — "Columbus" or "Cleveland" on a map you're meant to guess is
+# the answer, not a clue. Same for the capital star's label. They are rendered (so the
+# layout is solved with them present) but diverted to the overlay by OVERLAY_LAYERS,
+# which is what keeps them off the map being guessed from.
+MARK_FLAGS = ["--capital", "--cities", "3"]
+OVERLAY_LAYERS = "capital,cities"
 
 # States with an ocean coastline — the only ones that get --bathymetry, which draws
 # the sea floor offshore. It's a real cost elsewhere: it also forces the land colour
@@ -128,22 +149,23 @@ def resolve_maptool_bin(arg: str | None) -> str | None:
              "--maptool-bin <env>/bin.")
 
 
-def run_maptool(args, code: str, out_png: Path, reveal: bool, env, toolset: Path,
+def run_maptool(args, code: str, base_png: Path, overlay_png: Path, env, toolset: Path,
                 extra: list[str], attempts: int = 4) -> bool:
-    """Render one map, retrying on the maptool/GDAL flakiness that occasionally
-    leaves an intermediate tile missing. Returns True on success."""
-    cmd = ["maptool", *BASE_FLAGS, *extra, "--subdivision", code,
+    """Render one state — base map and answer overlay, from a single placement solve —
+    retrying on the maptool/GDAL flakiness that occasionally leaves an intermediate tile
+    missing. Returns True only when BOTH files arrived: a base without its overlay is a
+    card with no answer, which would otherwise sail through as a working state."""
+    cmd = ["maptool", *BASE_FLAGS, *MARK_FLAGS,
+           "--overlay-layers", OVERLAY_LAYERS, *extra, "--subdivision", code,
            "--width", str(args.width), "--font-scale", str(args.font_scale),
-           "--out", str(out_png), "--quiet"]
+           "--out", str(base_png), "--overlay-out", str(overlay_png), "--quiet"]
     if code in COASTAL:
         cmd += ["--bathymetry"]
-    if reveal:
-        cmd += REVEAL_FLAGS
     last_err = ""
     for attempt in range(1, attempts + 1):
         proc = subprocess.run(cmd, cwd=str(toolset), env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-        if proc.returncode == 0 and out_png.exists():
+        if proc.returncode == 0 and base_png.exists() and overlay_png.exists():
             return True
         last_err = (proc.stderr or "").strip().splitlines()[-1:] or [""]
         print(f"    attempt {attempt}/{attempts} failed: {last_err[0][:120]}", flush=True)
@@ -162,13 +184,35 @@ def image_size(path: Path) -> tuple[int, int]:
     return dims["pixelWidth"], dims["pixelHeight"]
 
 
-def place_asset(src_png: Path, dst: Path, fmt: str, quality: int, max_dimension: int):
+def resize_args(width: int, height: int, max_dimension: int) -> list[str]:
+    """cwebp's `-resize` arguments for this size, or [] if it already fits.
+
+    Computed ONCE per state from the base map and handed to both encodes. Both PNGs
+    come out of one render at one size, so deriving it twice would give the same
+    answer — but the deck's whole claim is that the overlay lands exactly on the base,
+    and that claim shouldn't rest on two independent calculations continuing to agree.
+    """
+    if max(width, height) <= max_dimension:
+        return []
+    # cwebp takes explicit dimensions; a 0 means "keep the aspect ratio".
+    return ["-resize"] + (["0", str(max_dimension)] if height >= width
+                          else [str(max_dimension), "0"])
+
+
+def place_asset(src_png: Path, dst: Path, fmt: str, quality: int,
+                resize: list[str], *, lossless: bool = False):
     """Encode one rendered map into the deck's asset format, once, from the PNG master.
 
     WebP by default. Relief shading is smooth gradient, which is precisely what JPEG
     bands on and what WebP handles well — and at matched fidelity it comes out ~20%
     smaller besides. The old path was PNG -> `sips` JPEG, which both added a lossy
     generation and wrote unoptimised baseline JPEGs at roughly double the needed size.
+
+    `lossless` is for the overlay. It is mostly empty pixels, which lossless compresses
+    to almost nothing (maptool measured 15 KB lossless against 24 KB at quality 90 on a
+    2000 px Ohio render), and lossy WebP compresses the alpha channel too — artifacts in
+    the partial alpha around a label's halo would show as a faint box floating over the
+    map. Cheaper *and* correct, so there's no trade to weigh.
 
     Deck size isn't only download size: `DeckImporter` stores asset bytes exactly as they
     arrive, so this is also what every subject costs on device and through CloudKit.
@@ -177,23 +221,13 @@ def place_asset(src_png: Path, dst: Path, fmt: str, quality: int, max_dimension:
         shutil.copyfile(src_png, dst)
         return
 
-    width, height = image_size(src_png)
-    if fmt == "webp":
-        cmd = ["cwebp", "-quiet", "-q", str(quality), "-m", "6"]
-        if max(width, height) > max_dimension:
-            # cwebp takes explicit dimensions; a 0 means "keep the aspect ratio".
-            cmd += ["-resize"] + (["0", str(max_dimension)] if height >= width
-                                  else [str(max_dimension), "0"])
-        cmd += [str(src_png), "-o", str(dst)]
-    else:
-        cmd = ["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality)]
-        if max(width, height) > max_dimension:
-            cmd += ["-Z", str(max_dimension)]
-        cmd += [str(src_png), "--out", str(dst)]
-
+    quality_args = ["-lossless"] if lossless else ["-q", str(quality)]
+    cmd = ["cwebp", "-quiet", *quality_args, "-m", "6", *resize,
+           str(src_png), "-o", str(dst)]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # `sips` exits 0 and writes nothing when asked for a format it can't encode (webp,
-    # for one). Check rather than discover it as a deck full of missing assets.
+    # for one). cwebp is better behaved, but the check costs nothing and the failure it
+    # catches — a deck full of missing assets — is expensive to discover late.
     if not dst.exists() or dst.stat().st_size == 0:
         raise RuntimeError(f"{cmd[0]} produced no output for {src_png.name}")
 
@@ -241,10 +275,13 @@ def main():
     ap.add_argument("--pace", type=float, default=0.6,
                     help="Seconds to wait between renders (eases maptool's flaky "
                          "GDAL passes under rapid back-to-back load).")
-    ap.add_argument("--format", choices=["webp", "jpeg", "png"], default="webp",
+    ap.add_argument("--format", choices=["webp", "png"], default="webp",
                     help="Asset format. webp = best size at a given fidelity and no "
-                         "gradient banding (needs cwebp); jpeg = fallback; png = "
-                         "lossless and far larger.")
+                         "gradient banding (needs cwebp); png = lossless and far "
+                         "larger. JPEG is not offered: it has no alpha channel, and "
+                         "the app reads alpha to tell an overlay from a full second "
+                         "picture, so a JPEG overlay would silently replace the map "
+                         "instead of marking it.")
     ap.add_argument("--quality", type=int, default=90,
                     help="Encoder quality. 90 (webp) is visually indistinguishable from "
                          "the lossless render on the map labels.")
@@ -276,29 +313,28 @@ def main():
     maps_dir = Path(args.maps_dir)
     maps_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Render maps (prompt + reveal) for each state. A persistent failure on one
-    #    map skips that state and is reported at the end (re-run with --skip-existing
-    #    to fill gaps) rather than aborting the whole batch.
+    # 1. Render each state once, emitting the base map and its answer overlay. A
+    #    persistent failure on one state skips it and is reported at the end (re-run
+    #    with --skip-existing to fill gaps) rather than aborting the whole batch.
     failed = []
     for i, (code, name, _cap) in enumerate(states, 1):
-        for reveal in (False, True):
-            png = maps_dir / f"{code}_{'reveal' if reveal else 'prompt'}.png"
-            if args.skip_existing and png.exists():
-                continue
-            kind = "reveal" if reveal else "prompt"
-            print(f"[{i}/{len(states)}] {name} {kind} …", flush=True)
-            if not run_maptool(args, code, png, reveal, env, toolset, extra):
-                failed.append(f"{code} {kind}")
-            time.sleep(args.pace)
+        base_png = maps_dir / f"{code}_base.png"
+        overlay_png = maps_dir / f"{code}_overlay.png"
+        if args.skip_existing and base_png.exists() and overlay_png.exists():
+            continue
+        print(f"[{i}/{len(states)}] {name} …", flush=True)
+        if not run_maptool(args, code, base_png, overlay_png, env, toolset, extra):
+            failed.append(code)
+        time.sleep(args.pace)
 
-    # 2. Convert to JPEG and assemble the manifest — only for states that have BOTH
-    #    maps on disk.
+    # 2. Encode the assets and assemble the manifest — only for states that have BOTH
+    #    files on disk, at the same size.
     work = maps_dir / "assets"
     if work.exists():
         shutil.rmtree(work)
     work.mkdir()
 
-    ext = {"webp": "webp", "jpeg": "jpg", "png": "png"}[args.format]
+    ext = {"webp": "webp", "png": "png"}[args.format]
     # exiftool is optional; say so once rather than per asset.
     can_credit = shutil.which("exiftool", path=env.get("PATH")) is not None
     if not can_credit:
@@ -307,20 +343,32 @@ def main():
     people = []
     skipped = []
     for code, name, cap in states:
-        prompt_png = maps_dir / f"{code}_prompt.png"
-        reveal_png = maps_dir / f"{code}_reveal.png"
-        if not (prompt_png.exists() and reveal_png.exists()):
+        base_png = maps_dir / f"{code}_base.png"
+        overlay_png = maps_dir / f"{code}_overlay.png"
+        if not (base_png.exists() and overlay_png.exists()):
             skipped.append(name)
             continue
-        prompt_out = f"{code}_prompt.{ext}"
-        reveal_out = f"{code}_reveal.{ext}"
-        place_asset(prompt_png, work / prompt_out, args.format, args.quality,
-                    args.max_dimension)
-        place_asset(reveal_png, work / reveal_out, args.format, args.quality,
-                    args.max_dimension)
+        # The overlay is meaningless anywhere but exactly on top of its base, so a size
+        # mismatch is a broken card rather than a cosmetic flaw. maptool renders both
+        # from one figure and they have never disagreed — which is why this checks
+        # instead of assuming: if that ever changes, it should surface as a named,
+        # skipped state and not as fifty subtly misplaced capitals.
+        base_size = image_size(base_png)
+        if image_size(overlay_png) != base_size:
+            print(f"  ! {name}: overlay {image_size(overlay_png)} doesn't match base "
+                  f"{base_size} — skipping", flush=True)
+            skipped.append(name)
+            continue
+        resize = resize_args(*base_size, args.max_dimension)
+
+        base_out = f"{code}_base.{ext}"
+        overlay_out = f"{code}_overlay.{ext}"
+        place_asset(base_png, work / base_out, args.format, args.quality, resize)
+        place_asset(overlay_png, work / overlay_out, args.format, args.quality,
+                    resize, lossless=True)
         if can_credit:
-            stamp_credit(work / prompt_out, env)
-            stamp_credit(work / reveal_out, env)
+            stamp_credit(work / base_out, env)
+            stamp_credit(work / overlay_out, env)
         people.append({
             "id": f"state-{code.lower()}",
             "displayName": name,
@@ -328,7 +376,7 @@ def main():
             "about": f"Capital: {cap}.",
             "hint": "",
             "pronunciationText": "",
-            "photos": [prompt_out, reveal_out],
+            "photos": [base_out, overlay_out],
             "audio": None,
         })
 
@@ -338,8 +386,8 @@ def main():
         "deck": {
             "id": "us-states-maps",
             "name": "US States",
-            "description": "Guess the state from its relief map; reveal shows the "
-                           "capital and legend.",
+            "description": "Guess the state from its relief map; the reveal stars "
+                           "the capital and names its largest cities.",
             "imageReveal": True,
             # Published deck: arrives protected from casual editing (Deck.writeLocked).
             # Advisory only — one tap in the app turns it off — but it stops a stray

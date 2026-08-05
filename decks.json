@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "repo": "harmonic-systems-home/kennit-decks",
+  "decks": [
+    {
+      "slug": "authors-illustrated",
+      "title": "Authors (Illustrated)",
+      "description": "The Authors roster with painted portraits, in the style of the old author card games. Most are AI-painted from a public-domain photograph of the author; a few authors were painted from life in their own century, and those originals are used as they are. build-log-full.json records which is which, with each source and its Wikimedia Commons page.",
+      "subjects": 25,
+      "imageReveal": false,
+      "bytes": 7767537,
+      "sha256": "f8bd0ea6e4f9599fe7309704bf357de4267aa59614a561d4347bfe76db079c54",
+      "updated": "2026-08-05"
+    }
+  ]
+}
