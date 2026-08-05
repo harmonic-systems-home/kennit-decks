@@ -10,7 +10,69 @@
       "imageReveal": false,
       "bytes": 7767537,
       "sha256": "f8bd0ea6e4f9599fe7309704bf357de4267aa59614a561d4347bfe76db079c54",
-      "updated": "2026-08-05"
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "Mark Twain"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Henry Wadsworth Longfellow"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Anne Brontë"
+        }
+      ]
+    },
+    {
+      "slug": "authors-illustrated-13",
+      "title": "Authors (Illustrated, 13)",
+      "description": "Thirteen authors with painted portraits, in the style of the old author card games — the size of the original 1861 deck, but chosen for names still widely recognised today. Most are AI-painted from a public-domain photograph of the author; a few authors were painted from life in their own century, and those originals are used as they are. build-log-classic13.json records which is which.",
+      "subjects": 13,
+      "imageReveal": false,
+      "bytes": 3924213,
+      "sha256": "6b6a3137a3f52c640c75bd6ce8b78cad07f76f3bb3d8df13cd3495f1551de439",
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "William Shakespeare"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Robert Louis Stevenson"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Emily Dickinson"
+        }
+      ]
+    },
+    {
+      "slug": "us-states-maps",
+      "title": "US States",
+      "description": "Guess the state from its relief map; the reveal stars the capital and names its largest cities.",
+      "subjects": 50,
+      "imageReveal": true,
+      "bytes": 8269383,
+      "sha256": "3bb6411da18f1e506198950474c3eebbe4e5bfc07cf8fe5edbf022292dff978e",
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "Alabama"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Kentucky"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "North Carolina"
+        }
+      ]
     }
   ]
 }

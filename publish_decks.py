@@ -20,8 +20,10 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -43,6 +45,64 @@ def gh(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 def repo_slug() -> str:
     return gh("repo", "view", "--json", "nameWithOwner",
               "-q", ".nameWithOwner").stdout.strip()
+
+
+PREVIEW_COUNT = 3
+PREVIEW_WIDTH = 480
+PREVIEW_QUALITY = 80
+
+
+def pixel_width(path: Path) -> int | None:
+    """Width via `sips`, which reads every format a deck may contain (ImageIO)."""
+    out = subprocess.run(["sips", "-g", "pixelWidth", str(path)],
+                         capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        if "pixelWidth:" in line:
+            return int(line.split(":")[1].strip())
+    return None
+
+
+def build_previews(deck_path: Path, out_dir: Path) -> list[dict]:
+    """A few sample cards, so the download page can show a deck instead of describing it.
+
+    Takes each subject's FIRST photo — on an image-reveal deck that's the prompt, never
+    the answer — and spreads the picks across the roster rather than taking the first
+    few, since rosters are usually ordered and the opening entries look alike.
+    """
+    with zipfile.ZipFile(deck_path) as zf:
+        deck = json.loads(zf.read("manifest.json"))["deck"]
+        subjects = [s for s in (deck.get("people") or []) + (deck.get("pets") or [])
+                    if (s.get("photos") or [])]
+        if not subjects:
+            return []
+        step = max(1, len(subjects) // PREVIEW_COUNT)
+        picks = subjects[::step][:PREVIEW_COUNT]
+
+        previews = []
+        for i, subject in enumerate(picks, 1):
+            asset = subject["photos"][0]
+            try:
+                raw = zf.read(f"assets/{asset}")
+            except KeyError:
+                continue
+            src = out_dir / f"src-{i}{Path(asset).suffix}"
+            src.write_bytes(raw)
+            dest = out_dir / f"preview-{i}.webp"
+
+            cmd = ["cwebp", "-quiet", "-q", str(PREVIEW_QUALITY), "-m", "6",
+                   "-metadata", "none"]
+            width = pixel_width(src)
+            # Only ever shrink. Enlarging a small portrait to hit a nominal width makes a
+            # bigger, worse file — the same trap that inflated three Authors portraits.
+            if width and width > PREVIEW_WIDTH:
+                cmd += ["-resize", str(PREVIEW_WIDTH), "0"]
+            cmd += [str(src), "-o", str(dest)]
+            subprocess.run(cmd, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not dest.exists() or dest.stat().st_size == 0:
+                raise RuntimeError(f"cwebp produced no preview for {asset}")
+            previews.append({"file": dest.name, "name": subject.get("displayName", "")})
+        return previews
 
 
 def read_deck(path: Path) -> dict:
@@ -91,30 +151,35 @@ def preflight(path: Path, max_bytes: int) -> dict:
 def publish(path: Path, entry: dict, dry_run: bool) -> None:
     """Create or update the deck's release, then replace its single asset."""
     tag = f"deck-{entry['slug']}"
-    asset = path.parent / f"{entry['slug']}.kennitdeck"
+    filename = f"{entry['slug']}.kennitdeck"
     if dry_run:
-        print(f"    would publish {asset.name} to release {tag}")
+        print(f"    would publish {filename} to release {tag}")
         return
 
-    # The asset name is part of the contract's URL, so upload under the slug even when
-    # the built file is called something else (US-State-Maps.kennitdeck -> us-states-maps).
-    temp = asset != path
-    if temp:
-        asset.write_bytes(path.read_bytes())
-    try:
-        exists = gh("release", "view", tag, check=False).returncode == 0
-        if not exists:
+    # The asset name is part of the contract's URL, so it must be uploaded under the slug
+    # even when the built file is called something else (US-State-Maps.kennitdeck ->
+    # us-states-maps.kennitdeck). Stage that rename in a temp directory rather than
+    # beside the source: macOS is case-insensitive, so `Authors-Illustrated.kennitdeck`
+    # and `authors-illustrated.kennitdeck` are one file while Python's Path comparison
+    # says they're two — which is precisely how an earlier version of this deleted the
+    # deck it had just uploaded. Nothing here writes into the deck's own directory.
+    with tempfile.TemporaryDirectory() as tmp:
+        staged = Path(tmp) / filename
+        shutil.copyfile(path, staged)
+        previews = build_previews(path, Path(tmp))
+
+        if gh("release", "view", tag, check=False).returncode != 0:
             gh("release", "create", tag,
                "--title", f"{entry['title']} deck",
                "--notes", f"{entry['description']}\n\n"
                           f"Served at https://kennit.app/decks/{entry['slug']}.kennitdeck")
             print(f"    created release {tag}")
         # --clobber replaces the asset in place; the tag is deliberately not versioned.
-        gh("release", "upload", tag, str(asset), "--clobber")
-        print(f"    uploaded {asset.name} ({entry['bytes']/1e6:.1f} MB) to {tag}")
-    finally:
-        if temp and asset.exists():
-            asset.unlink()
+        uploads = [str(staged)] + [str(Path(tmp) / p["file"]) for p in previews]
+        gh("release", "upload", tag, *uploads, "--clobber")
+        print(f"    uploaded {filename} ({entry['bytes']/1e6:.1f} MB) to {tag}"
+              + (f" + {len(previews)} preview(s)" if previews else ""))
+        entry["previews"] = previews
 
 
 def write_index(entries: list[dict], repo: str, dry_run: bool) -> None:
