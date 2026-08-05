@@ -110,7 +110,17 @@ Imported photos are stored **exactly as they arrive** — the app does not re-en
 downscale them. So the number below is simultaneously the download, the space it takes
 on every device, and what syncs through iCloud.
 
-**WebP, quality 90, longest side 1200px.** Measured on the states deck:
+**Start by looking at what you already have.** Re-encoding is a tool, not a step you owe
+every image, and reaching for it blind can make a deck bigger. Two questions decide it:
+
+1. **Is the source larger than 1200px?** If so it needs downscaling, and you should
+   encode. This is the common case and where the wins are.
+2. **Do you have a lossless master, or only someone else's compressed file?** With a
+   master, encode freely. With an already-compressed original that needs no downscale,
+   **encode, compare, and keep the smaller** — see below.
+
+Where the source *is* a lossless master, the answer is **WebP, quality 90, longest side
+1200px.** Measured on the states deck:
 
 | | deck size |
 |---|---|
@@ -123,18 +133,23 @@ writes unoptimised baseline JPEGs at roughly double the necessary size.
 
 - **Keep lossless masters** (PNG) and encode from them. Re-tuning quality later then
   costs seconds instead of a re-render.
+- **Encode from the largest master you can get**, not from an already-reduced copy. On
+  one Authors portrait, encoding from the 3152px original gave 320 KB against 376 KB
+  from a 1280px intermediate — smaller *and* the better image.
 - **`sips` cannot write WebP.** It exits 0 and produces no file. Use `cwebp`, and check
   the output exists — a silent encoder failure otherwise ships as missing assets.
 - WebP beats JPEG on both size and fidelity for anything with smooth gradients (relief
   shading, sky, skin). For flat graphics the gap is smaller but still favours WebP.
 - 1200px is chosen because nothing displays larger. Going higher costs storage on every
   device for pixels nobody sees.
-- **Re-encoding is not unconditionally a win, so compare.** The advice above assumes a
-  lossless master. If all you have is a small, already heavily-compressed source that
-  needs no downscale, q90 comes back *larger* — the encoder faithfully spends bitrate
-  preserving the JPEG artifacts it was handed. One 231px portrait in the Authors deck
-  went 18 KB → 126 KB. Encode, then keep whichever is smaller, provided the app can
-  decode the original. A deck whose assets are a mix of `.webp` and `.jpg` is fine.
+- **Compare against the original before you ship the re-encode.** If all you have is a
+  small, already heavily-compressed source that needs no downscale, q90 comes back
+  *larger* — the encoder faithfully spends bitrate preserving the JPEG artifacts it was
+  handed. One 231px portrait in the Authors deck went 18 KB → 126 KB that way. Encode,
+  compare the two files, and keep the smaller, provided the app can decode the original
+  format at all. A deck whose assets are a mix of `.webp` and `.jpg` is fine and
+  expected — three of the 25 Authors portraits ship as their original JPEG.
+  The second lossy generation you avoid is a bonus on top of the bytes.
 - **If you fetch sources from Wikimedia Commons, don't trust the reported dimensions.**
   Commons never upscales, but it reports the width you *asked* for: request a 231px file
   at `iiurlwidth=2400` and you get the original back, described as 2400 wide. Feed that
