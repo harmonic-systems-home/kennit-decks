@@ -1,0 +1,175 @@
+# Building a Kennit deck
+
+Two halves: **the contract**, which the app enforces and a deck must satisfy, and
+**the recommendations**, which it doesn't but which are the difference between a deck
+that works and one that's good.
+
+The contract is defined by `DeckManifest.swift` and `DeckImporter.swift` in the app
+repo. Where this document and that code disagree, the code is right and this is a bug.
+
+---
+
+# The contract
+
+## The file
+
+A `.kennitdeck` is a **ZIP** containing:
+
+```
+manifest.json          required, exactly this name, at the root
+assets/                every image and audio file the manifest names
+```
+
+Assets are looked up as `assets/<the name in the manifest>`, so manifest filenames
+are bare (`twain.webp`), not paths. Stored and deflated entries both work.
+
+It may instead be a `KNDECK` envelope — an encrypted container wrapping that same ZIP.
+The app writes those on export when you choose a protection level; you don't need to
+produce one. A plain ZIP imports fine.
+
+## manifest.json
+
+```jsonc
+{
+  "format": "kennitdeck",     // required to be present; see below
+  "version": 1,               // required to be present
+  "deck": {
+    "id": "us-states-maps",   // required, stable — see Identity below
+    "name": "US States",      // required
+    "description": "…",       // optional
+    "imageReveal": false,     // optional, default false
+    "writeLocked": false,     // optional, default false
+    "people": [ … ],          // required (may be empty)
+    "pets":   [ … ],          // optional
+    "links":  [ … ]           // required (may be empty)
+  }
+}
+```
+
+Both `format` and `version` must be present or the manifest won't decode, but **neither
+value is checked**. Use `"kennitdeck"` and `1` for anything new. You will also see
+`"namesdeck"` in the wild — the app's two bundled decks predate the NameRecall→Kennit
+rename and still say it, which is why the value can't simply start being validated.
+
+**Person**
+
+| field | required | notes |
+|---|---|---|
+| `id` | ✅ | stable; see Identity |
+| `displayName` | ✅ | the answer — the thing being learned |
+| `relationship` | | the prompt. Must not contain the name |
+| `about` | | shared note; shown on the answer |
+| `hint` | | optional recall aid. Must not be the name |
+| `pronunciationText` | | respelling, e.g. `ni-TEEN` |
+| `birthday` | | date-only ISO, `yyyy-MM-dd` |
+| `photos` | | array of asset filenames, in display order |
+| `audio` | | one asset filename |
+
+**Pet** — same, plus `species` and `quizzable` (default `false`; only quizzable pets
+become review cards).
+
+**Link** — `id`, `type`, one of `from`/`fromPet`, one of `to`/`toPet`, optional `label`.
+
+`type` is one of `spouse`, `sibling`, `parent`, `child`, `owner`, `pet`, `related`.
+Give the **canonical direction only** — the importer derives the inverse itself, so a
+`parent` link produces the matching `child` on the other subject. Supplying both
+creates duplicates. `related` is the generic type and uses `label`.
+
+## Identity
+
+Ids are strings, mapped to UUIDs on import: a real UUID string is kept as-is, anything
+else is hashed to a deterministic UUIDv5. The same id therefore always yields the same
+subject, which is what lets a deck be re-imported as an update rather than a duplicate.
+
+**Ids must be unique across every deck a person might hold, not just within yours.**
+The hash has no deck component, and the app resolves a relationship endpoint by
+scanning every subject in the store — so two decks sharing `auth-twain` can cross-wire
+each other's relationships. Prefix with your deck: `authors-illustrated-auth-twain`.
+
+This applies between *your own* decks too. If you publish a full deck and a subset,
+they are two decks, and someone will install both.
+
+## What the app enforces
+
+- Every filename in `photos`/`audio` must exist under `assets/`, or that photo is
+  silently absent
+- `imageReveal` decks show `photos[0]` as the prompt and `photos[1]` on reveal, so
+  those subjects need **exactly two photos, in that order**
+- Images must decode via ImageIO: **JPEG, PNG, WebP, HEIC**
+- **Image metadata is stripped on import.** EXIF, GPS, XMP and IPTC are removed from
+  JPEG and WebP before storage. Anything you put there travels with the *file* but does
+  not survive into the app, so never depend on it at runtime
+
+---
+
+# Recommendations
+
+## Deck size matters three times over
+
+Imported photos are stored **exactly as they arrive** — the app does not re-encode or
+downscale them. So the number below is simultaneously the download, the space it takes
+on every device, and what syncs through iCloud.
+
+**WebP, quality 90, longest side 1200px.** Measured on the states deck:
+
+| | deck size |
+|---|---|
+| `sips` JPEG q92, ~1550px *(the old pipeline)* | 51 MB |
+| WebP q90, 1200px | **13.6 MB** |
+
+Most of that gain wasn't the format — it was encoding **once, from a lossless master**.
+The old path rendered PNG then converted with `sips`, which adds a lossy generation and
+writes unoptimised baseline JPEGs at roughly double the necessary size.
+
+- **Keep lossless masters** (PNG) and encode from them. Re-tuning quality later then
+  costs seconds instead of a re-render.
+- **`sips` cannot write WebP.** It exits 0 and produces no file. Use `cwebp`, and check
+  the output exists — a silent encoder failure otherwise ships as missing assets.
+- WebP beats JPEG on both size and fidelity for anything with smooth gradients (relief
+  shading, sky, skin). For flat graphics the gap is smaller but still favours WebP.
+- 1200px is chosen because nothing displays larger. Going higher costs storage on every
+  device for pixels nobody sees.
+
+Keep a deck **under 25 MB** if it's served from Cloudflare Pages, which refuses larger
+files. Larger decks need R2 or a release asset.
+
+## Don't leak the answer into the prompt
+
+The most common way to break a quiz deck is to put the answer on the question side. The
+states deck did this twice:
+
+- **Place names.** Labelling cities on a guess-the-state map names the state outright.
+  Anything that identifies the subject belongs on the reveal only.
+- **Elimination.** Naming all six neighbouring states lets you solve it without looking
+  at the map at all. Legitimate as a difficulty choice — but make it a choice.
+
+The same rule the app applies to hand-authored decks applies here: `relationship` and
+`hint` must not contain `displayName`.
+
+## Photo-answer decks
+
+For `imageReveal` decks where the reveal is the same picture plus a marker — a map with
+its capital starred — the two images are nearly identical, and shipping both stores the
+same picture twice.
+
+**Planned, not yet supported:** a transparent overlay as the second photo, composited
+over the first on reveal, which measured ~45% smaller than a second full image. Until
+the app composites rather than swaps, ship two full images.
+
+If you generate both from a tool that does label collision-avoidance, **render them in
+one pass**. Two runs with different flags don't align: adding a capital label moves and
+drops other labels, so the "same" base map isn't the same.
+
+## Publishing
+
+- Set `writeLocked: true`. It stops a stray tap deleting a card out of a curated deck,
+  and it's advisory — one tap turns it off, and a user rebuilding your deck to taste is
+  a supported outcome.
+- **Record provenance per image**, not per deck. The illustrated authors deck carries
+  `sources.json` naming each original and its Wikimedia Commons page, and each build
+  writes a `build-log-*.json` recording which portraits are AI-generated. Generate the
+  deck description *from* that log so the two can't drift apart.
+- **Disclose AI-generated imagery** and keep such decks import-only, so people who
+  object can decline them.
+- **Never publish photographs of private individuals.** Decks of real people are shared
+  as files between the people in them, not from a public repo.

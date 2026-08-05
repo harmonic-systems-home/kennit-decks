@@ -6,6 +6,10 @@ rather than the two that ship inside the app.
 Each folder builds one `.kennitdeck`: a zip of a `manifest.json` plus its images. The
 app imports it; nothing here is compiled into the app.
 
+**Building one? Start with [DECK-FORMAT.md](DECK-FORMAT.md)** — the contract the app
+enforces, plus what to do about compression, prompt hygiene and publishing. Check your
+result with `python3 validate_deck.py your-deck.kennitdeck`.
+
 | deck | what it is |
 |---|---|
 | [`states-deck/`](states-deck/) | US states — guess the state from its relief map, reveal shows the capital and largest cities |
