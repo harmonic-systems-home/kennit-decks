@@ -177,13 +177,54 @@ For `imageReveal` decks where the reveal is the same picture plus a marker — a
 its capital starred — the two images are nearly identical, and shipping both stores the
 same picture twice.
 
-**Planned, not yet supported:** a transparent overlay as the second photo, composited
-over the first on reveal, which measured ~45% smaller than a second full image. Until
-the app composites rather than swaps, ship two full images.
+**Ship the second photo as a transparent overlay instead.** The app composites it over
+the prompt rather than replacing it, so the shared pixels travel once. Measured on Ohio,
+a transparent overlay is 13.5 KB against a 137 KB second image: 275 KB → 151 KB per
+subject, about 45% off the deck.
+
+### The overlay is chosen by its alpha channel
+
+This is part of the contract, not a hint. There is no manifest field for it — the app
+reads the reveal image itself and decides:
+
+| photo 2 | behaviour |
+|---|---|
+| **has an alpha channel** | composited **over** photo 1 |
+| no alpha channel | **replaces** photo 1 (what every older deck does) |
+
+So an overlay **must be encoded in a format carrying real alpha**, and must actually
+declare it:
+
+- **PNG** — colour type 4 or 6, or a `tRNS` chunk.
+- **WebP** — `cwebp` from a transparent PNG. It emits the extended `VP8X` container with
+  the ALPHA flag, or `VP8L` with its alpha bit set. **Plain lossy WebP (`VP8 `) cannot
+  carry alpha at all**, so an overlay flattened to `VP8 ` silently becomes a replacement
+  and your prompt vanishes behind an opaque near-copy.
+- **JPEG has no alpha and can never be an overlay.**
+
+Check before you ship — the FourCC at byte 12 tells you which WebP shape you have:
+
+```sh
+xxd -s 12 -l 4 deck-assets/reveal.webp    # want VP8X (or VP8L), never "VP8 "
+```
+
+`validate_deck.py` reports the mode each subject will use, so run it and read the output
+rather than assuming.
+
+Two more rules for overlays specifically:
+
+- **Same pixel dimensions as the prompt.** The pair is drawn into one frame; a
+  mismatched overlay is centred inside the prompt instead of registering with it, and
+  your marker lands in the wrong place.
+- **Don't reach for it when the two images genuinely differ.** The reveal replacing the
+  prompt is still correct for a deck whose answer is a different picture. Overlays are
+  for the case where the answer *is* the question plus a mark.
 
 If you generate both from a tool that does label collision-avoidance, **render them in
 one pass**. Two runs with different flags don't align: adding a capital label moves and
-drops other labels, so the "same" base map isn't the same.
+drops other labels, so the "same" base map isn't the same. Solve the layout once with
+every layer present, then draw the overlay layers to a transparent canvas of the same
+size.
 
 ## Publishing
 

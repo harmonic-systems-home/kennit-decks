@@ -20,10 +20,59 @@ import zipfile
 from pathlib import Path
 
 LINK_TYPES = {"spouse", "sibling", "parent", "child", "owner", "pet", "related"}
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 # Formats the app can decode via ImageIO.
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 # Cloudflare Pages refuses files larger than this; R2 or a release asset is needed above.
 PAGES_LIMIT = 25 * 1000 * 1000
+
+
+def has_alpha(data: bytes) -> bool:
+    """Whether an image declares an alpha channel, read from its container header.
+
+    This is the app's actual switch for image-reveal decks: photo 2 with alpha is
+    composited over photo 1, without alpha it replaces it. Mirrors `ImageAlpha.swift`
+    in the app repo — keep the two in step.
+    """
+    if data[:8] == PNG_SIGNATURE:
+        if len(data) <= 25:
+            return False
+        # IHDR is first: 8 signature + 4 length + 4 type + width(4) + height(4)
+        # + bitDepth(1), so colour type is byte 25. 4 = grey+alpha, 6 = RGBA.
+        if data[25] in (4, 6):
+            return True
+        return b"tRNS" in data
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            # Extended container: bit 4 of the flags byte is ALPHA.
+            return len(data) > 20 and bool(data[20] & 0x10)
+        if chunk == b"VP8L":
+            # Lossless: 0x2F signature, then bit 28 of a little-endian 32-bit field.
+            if len(data) < 25 or data[20] != 0x2F:
+                return False
+            return bool((int.from_bytes(data[21:25], "little") >> 28) & 1)
+        # "VP8 " is simple lossy and cannot carry alpha.
+    return False
+
+
+def image_size(data: bytes) -> tuple[int, int] | None:
+    """Pixel dimensions for PNG and WebP, or None if not readable."""
+    if data[:8] == PNG_SIGNATURE and len(data) >= 24:
+        return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            # 24-bit little-endian width-1 / height-1.
+            return (int.from_bytes(data[24:27], "little") + 1,
+                    int.from_bytes(data[27:30], "little") + 1)
+        if chunk == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+            return (int.from_bytes(data[26:28], "little") & 0x3FFF,
+                    int.from_bytes(data[28:30], "little") & 0x3FFF)
+        if chunk == b"VP8L" and data[20] == 0x2F:
+            bits = int.from_bytes(data[21:25], "little")
+            return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
 
 
 def check(path: Path) -> tuple[list[str], list[str]]:
@@ -99,10 +148,42 @@ def check(path: Path) -> tuple[list[str], list[str]]:
 
     # Image-reveal decks: photo 1 is the prompt, photo 2 the answer.
     if deck.get("imageReveal"):
+        overlay_ids, replace_ids = [], []
         for kind, s in subjects:
-            n = len(s.get("photos") or [])
-            if n != 2:
-                errors.append(f"imageReveal deck: {kind} {s.get('id')} has {n} photos, needs exactly 2")
+            photos = s.get("photos") or []
+            if len(photos) != 2:
+                errors.append(
+                    f"imageReveal deck: {kind} {s.get('id')} has {len(photos)} photos, needs exactly 2")
+                continue
+            try:
+                prompt = zf.read(f"assets/{photos[0]}")
+                reveal = zf.read(f"assets/{photos[1]}")
+            except KeyError:
+                continue  # already reported as a missing asset above
+            # The app switches on this and nothing else, so say which mode each
+            # subject actually lands in rather than leaving the author to assume.
+            if has_alpha(reveal):
+                overlay_ids.append(s.get("id"))
+                a, b = image_size(prompt), image_size(reveal)
+                if a and b and a != b:
+                    errors.append(
+                        f"{kind} {s.get('id')}: overlay is {b[0]}x{b[1]} but the prompt is "
+                        f"{a[0]}x{a[1]} — the pair is drawn into one frame, so a mismatched "
+                        f"overlay is centred inside the prompt instead of registering with it")
+            else:
+                replace_ids.append(s.get("id"))
+
+        if overlay_ids and replace_ids:
+            # Legal, but almost always a flattened overlay rather than a deliberate mix:
+            # re-encoding one asset to lossy WebP silently drops its alpha.
+            warnings.append(
+                f"{len(overlay_ids)} subject(s) composite a transparent overlay but "
+                f"{len(replace_ids)} replace the prompt with an opaque photo "
+                f"(e.g. {replace_ids[0]}) — if those were meant to be overlays, their "
+                f"alpha was lost, likely by encoding to plain lossy WebP ('VP8 ')")
+        elif overlay_ids:
+            warnings.append(f"all {len(overlay_ids)} reveals composite as transparent overlays "
+                            f"(this is the space-saving mode, not a problem)")
 
     # Prompt hygiene — the app enforces this for hand-authored subjects.
     for kind, s in subjects:
