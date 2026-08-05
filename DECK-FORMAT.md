@@ -155,8 +155,12 @@ writes unoptimised baseline JPEGs at roughly double the necessary size.
   at `iiurlwidth=2400` and you get the original back, described as 2400 wide. Feed that
   to a resizer and it upscales. Clamp to the reported original size first.
 
-Keep a deck **under 25 MB** if it's served from Cloudflare Pages, which refuses larger
-files. Larger decks need R2 or a release asset.
+Decks published from this repo are served as GitHub Release assets proxied by
+kennit.app, so Cloudflare Pages' 25 MB per-file limit does not apply to them — see
+`PUBLISHING.md`. `publish_decks.py` still enforces a 25 MB cap by default, but as a
+*product* decision rather than a hosting one: a deck's bytes are also what every device
+stores and syncs through iCloud. Raise it deliberately (`--max-bytes`) if a deck
+genuinely warrants it.
 
 ## Don't leak the answer into the prompt
 
@@ -178,9 +182,15 @@ its capital starred — the two images are nearly identical, and shipping both s
 same picture twice.
 
 **Ship the second photo as a transparent overlay instead.** The app composites it over
-the prompt rather than replacing it, so the shared pixels travel once. Measured on Ohio,
-a transparent overlay is 13.5 KB against a 137 KB second image: 275 KB → 151 KB per
-subject, about 45% off the deck.
+the prompt rather than replacing it, so the shared pixels travel once. The states deck
+rebuilt this way went from **13.6 MB to 8.3 MB** — 39% off the download, the on-device
+storage and the iCloud sync together. Its 50 overlays are 22% of its asset bytes, for
+the half of the deck that previously cost as much as the other half.
+
+How much you save depends on how much ink the reveal adds: a lone capital star measured
+13.5 KB against a 137 KB second image, while the states deck's overlays also carry three
+city labels each and run 25–50 KB. Either way the overlay is a fraction of a second copy
+of the map.
 
 ### The overlay is chosen by its alpha channel
 

@@ -19,8 +19,9 @@ the second is shown on reveal (with the state name overlaid).
 
 The two images differ only by a few marks, so shipping both stored the same map twice.
 The reveal is now just those marks on transparency — measured over the 50 states, that
-takes the deck from ~13.6 MB to **7.5 MB**, a 45% cut in download, on-device storage and
-iCloud sync alike.
+takes the deck from **13.6 MB to 8.3 MB**, a 39% cut in download, on-device storage and
+iCloud sync alike. The 50 overlays are 1.88 MB of the 8.5 MB of assets: 22% of the bytes
+for the half of the deck that used to cost as much as the other half.
 
 Nothing in the manifest says so. `ReviewView.cardImage` reads the second photo's **alpha
 channel**: alpha means composite, no alpha means replace, which is what every deck built
