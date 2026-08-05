@@ -129,6 +129,16 @@ writes unoptimised baseline JPEGs at roughly double the necessary size.
   shading, sky, skin). For flat graphics the gap is smaller but still favours WebP.
 - 1200px is chosen because nothing displays larger. Going higher costs storage on every
   device for pixels nobody sees.
+- **Re-encoding is not unconditionally a win, so compare.** The advice above assumes a
+  lossless master. If all you have is a small, already heavily-compressed source that
+  needs no downscale, q90 comes back *larger* — the encoder faithfully spends bitrate
+  preserving the JPEG artifacts it was handed. One 231px portrait in the Authors deck
+  went 18 KB → 126 KB. Encode, then keep whichever is smaller, provided the app can
+  decode the original. A deck whose assets are a mix of `.webp` and `.jpg` is fine.
+- **If you fetch sources from Wikimedia Commons, don't trust the reported dimensions.**
+  Commons never upscales, but it reports the width you *asked* for: request a 231px file
+  at `iiurlwidth=2400` and you get the original back, described as 2400 wide. Feed that
+  to a resizer and it upscales. Clamp to the reported original size first.
 
 Keep a deck **under 25 MB** if it's served from Cloudflare Pages, which refuses larger
 files. Larger decks need R2 or a release asset.
