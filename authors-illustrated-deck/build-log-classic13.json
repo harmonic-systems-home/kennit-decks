@@ -1,0 +1,119 @@
+[
+ {
+  "person": "auth-shakespeare",
+  "displayName": "William Shakespeare",
+  "portrait": "William_Shakespeare-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "William_Shakespeare_by_John_Taylor,_edited.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg"
+ },
+ {
+  "person": "auth-dickens",
+  "displayName": "Charles Dickens",
+  "portrait": "Charles_Dickens-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Dickens_Gurney_head.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg"
+ },
+ {
+  "person": "auth-twain",
+  "displayName": "Mark Twain",
+  "portrait": "Mark_Twain_by_AF_Bradley-painted-chatgpt.png",
+  "aiPainted": true,
+  "original": "Mark_Twain_by_AF_Bradley.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley.jpg"
+ },
+ {
+  "person": "auth-poe",
+  "displayName": "Edgar Allan Poe",
+  "portrait": "Edgar_Allan_Poe-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg"
+ },
+ {
+  "person": "auth-stevenson",
+  "displayName": "Robert Louis Stevenson",
+  "portrait": "Robert_Louis_Stevenson-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg"
+ },
+ {
+  "person": "auth-hawthorne",
+  "displayName": "Nathaniel Hawthorne",
+  "portrait": "Nathaniel_Hawthorne-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Nathaniel_Hawthorne_by_Brady,_1860-64.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Nathaniel_Hawthorne_by_Brady,_1860-64.jpg"
+ },
+ {
+  "person": "auth-austen",
+  "displayName": "Jane Austen",
+  "portrait": "Jane_Austen_1870_memoir-painted-chatgpt.png",
+  "aiPainted": true,
+  "original": "Jane_Austen_1870_memoir.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Jane_Austen,_from_A_Memoir_of_Jane_Austen_(1870).jpg"
+ },
+ {
+  "person": "auth-mary-shelley",
+  "displayName": "Mary Shelley",
+  "portrait": "Mary_Wollstonecraft_Shelley_Rothwell.jpg",
+  "aiPainted": false,
+  "original": "Mary_Wollstonecraft_Shelley_Rothwell.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif"
+ },
+ {
+  "person": "auth-dickinson",
+  "displayName": "Emily Dickinson",
+  "portrait": "Emily_Dickinson-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Black-white_photograph_of_Emily_Dickinson2.png",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png"
+ },
+ {
+  "person": "auth-charlotte-bronte",
+  "displayName": "Charlotte Bront\u00eb",
+  "portrait": "Charlotte_Bronte\u0308-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Charlotte_Bront\u00eb_by_Patrick_Branwell_Bront\u00eb_restored.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Charlotte_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg"
+ },
+ {
+  "person": "auth-emily-bronte",
+  "displayName": "Emily Bront\u00eb",
+  "portrait": "Emily_Bronte-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Emily_Bront\u00eb_by_Patrick_Branwell_Bront\u00eb_restored.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Emily_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg"
+ },
+ {
+  "person": "auth-alcott",
+  "displayName": "Louisa May Alcott",
+  "portrait": "Louisa_May_Alcott-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Louisa_May_Alcott,_c._1870_-_Warren's_Portraits,_Boston.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren%27s_Portraits,_Boston.jpg"
+ },
+ {
+  "person": "auth-stowe",
+  "displayName": "Harriet Beecher Stowe",
+  "portrait": "Harriet_Beecher_Stowe-painted-by-chatgpt.png",
+  "aiPainted": true,
+  "original": "Beecher-Stowe.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Beecher-Stowe.jpg"
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "_comment": [
+    "Portraits where the Authors deck's original is a poor painting source and a better",
+    "public-domain one exists. `extract_originals.py` honours these: it skips copying the",
+    "authors-deck asset for that person and records the provenance below in sources.json.",
+    "",
+    "The replacement file is NOT fetched automatically — it usually needs cropping, which",
+    "is a judgement call. Put the finished file in originals/ under the `file` name; the",
+    "extract script will tell you if it's missing."
+  ],
+  "auth-austen": {
+    "file": "Jane_Austen_1870_memoir.jpg",
+    "commonsFile": "File:Jane Austen, from A Memoir of Jane Austen (1870).jpg",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Jane_Austen,_from_A_Memoir_of_Jane_Austen_(1870).jpg",
+    "license": "Public domain",
+    "derivation": "Cropped to the portrait oval, dropping the engraved caption and page margins (the prompt forbids text and frames).",
+    "note": "Replaces Cassandra Austen's c.1810 sketch, which is unfinished and too rough to paint from. This is the 1870 Lizars engraving after James Andrews' watercolour, itself after that same sketch — an idealised Victorian likeness rather than one drawn from life, but overwhelmingly the most recognisable image of Austen, and it gives the model actual modelling to work from. Public domain: published 1870, and every contributor died well over a century ago."
+  }
+}

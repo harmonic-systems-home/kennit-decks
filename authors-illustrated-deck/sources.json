@@ -1,0 +1,205 @@
+[
+ {
+  "person": "auth-twain",
+  "displayName": "Mark Twain",
+  "about": "American, 1835\u20131910. The Adventures of Tom Sawyer; Adventures of Huckleberry Finn. Pen name of Samuel Clemens.",
+  "original": "Mark_Twain_by_AF_Bradley.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley.jpg"
+ },
+ {
+  "person": "auth-dickens",
+  "displayName": "Charles Dickens",
+  "about": "English, 1812\u20131870. Oliver Twist; A Tale of Two Cities; Great Expectations.",
+  "original": "Dickens_Gurney_head.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg"
+ },
+ {
+  "person": "auth-shakespeare",
+  "displayName": "William Shakespeare",
+  "about": "English, 1564\u20131616. Hamlet; Macbeth; Romeo and Juliet.",
+  "original": "William_Shakespeare_by_John_Taylor,_edited.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg"
+ },
+ {
+  "person": "auth-thackeray",
+  "displayName": "William Makepeace Thackeray",
+  "about": "English, 1811\u20131863. Vanity Fair.",
+  "original": "William_Makepeace_Thackeray_by_Jesse_Harrison_Whitehurst-crop.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:William_Makepeace_Thackeray_by_Jesse_Harrison_Whitehurst-crop.jpg"
+ },
+ {
+  "person": "auth-stevenson",
+  "displayName": "Robert Louis Stevenson",
+  "about": "Scottish, 1850\u20131894. Treasure Island; Strange Case of Dr Jekyll and Mr Hyde; Kidnapped.",
+  "original": "Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg"
+ },
+ {
+  "person": "auth-cooper",
+  "displayName": "James Fenimore Cooper",
+  "about": "American, 1789\u20131851. The Last of the Mohicans; The Deerslayer.",
+  "original": "James_Fenimore_Cooper_by_Brady.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:James_Fenimore_Cooper_by_Brady.jpg"
+ },
+ {
+  "person": "auth-irving",
+  "displayName": "Washington Irving",
+  "about": "American, 1783\u20131859. Rip Van Winkle; The Legend of Sleepy Hollow.",
+  "original": "Irving-Washington-LOC.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Irving-Washington-LOC.jpg"
+ },
+ {
+  "person": "auth-hawthorne",
+  "displayName": "Nathaniel Hawthorne",
+  "about": "American, 1804\u20131864. The Scarlet Letter; The House of the Seven Gables.",
+  "original": "Nathaniel_Hawthorne_by_Brady,_1860-64.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Nathaniel_Hawthorne_by_Brady,_1860-64.jpg"
+ },
+ {
+  "person": "auth-longfellow",
+  "displayName": "Henry Wadsworth Longfellow",
+  "about": "American, 1807\u20131882. Poet: Paul Revere's Ride; The Song of Hiawatha; Evangeline.",
+  "original": "Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg"
+ },
+ {
+  "person": "auth-scott",
+  "displayName": "Sir Walter Scott",
+  "about": "Scottish, 1771\u20131832. Ivanhoe; Rob Roy; Waverley.",
+  "original": "Sir_Thomas_Lawrence_(1769-1830)_-_Sir_Walter_Scott_(1771-1832)_-_RCIN_400644_-_Royal_Collection.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Sir_Thomas_Lawrence_(1769-1830)_-_Sir_Walter_Scott_(1771-1832)_-_RCIN_400644_-_Royal_Collection.jpg"
+ },
+ {
+  "person": "auth-tennyson",
+  "displayName": "Alfred, Lord Tennyson",
+  "about": "English, 1809\u20131892. Poet Laureate: The Charge of the Light Brigade; In Memoriam.",
+  "original": "Alfred,_Lord_Tennyson_by_Elliott_&_Fry_-_Original.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Alfred,_Lord_Tennyson_by_Elliott_%26_Fry_-_Original.jpg"
+ },
+ {
+  "person": "auth-alcott",
+  "displayName": "Louisa May Alcott",
+  "about": "American, 1832\u20131888. Little Women. The lone woman in the classic Authors game.",
+  "original": "Louisa_May_Alcott,_c._1870_-_Warren's_Portraits,_Boston.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren%27s_Portraits,_Boston.jpg"
+ },
+ {
+  "person": "auth-poe",
+  "displayName": "Edgar Allan Poe",
+  "about": "American, 1809\u20131849. The Raven; The Tell-Tale Heart; The Fall of the House of Usher.",
+  "original": "Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg"
+ },
+ {
+  "person": "auth-austen",
+  "displayName": "Jane Austen",
+  "about": "English, 1775\u20131817. Pride and Prejudice; Sense and Sensibility; Emma.",
+  "original": "Jane_Austen_1870_memoir.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Jane_Austen,_from_A_Memoir_of_Jane_Austen_(1870).jpg",
+  "overridden": true,
+  "derivation": "Cropped to the portrait oval, dropping the engraved caption and page margins (the prompt forbids text and frames).",
+  "note": "Replaces Cassandra Austen's c.1810 sketch, which is unfinished and too rough to paint from. This is the 1870 Lizars engraving after James Andrews' watercolour, itself after that same sketch \u2014 an idealised Victorian likeness rather than one drawn from life, but overwhelmingly the most recognisable image of Austen, and it gives the model actual modelling to work from. Public domain: published 1870, and every contributor died well over a century ago."
+ },
+ {
+  "person": "auth-charlotte-bronte",
+  "displayName": "Charlotte Bront\u00eb",
+  "about": "English, 1816\u20131855. Jane Eyre. Eldest of the three writing Bront\u00eb sisters.",
+  "original": "Charlotte_Bront\u00eb_by_Patrick_Branwell_Bront\u00eb_restored.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Charlotte_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg"
+ },
+ {
+  "person": "auth-emily-bronte",
+  "displayName": "Emily Bront\u00eb",
+  "about": "English, 1818\u20131848. Wuthering Heights. Middle of the three writing Bront\u00eb sisters.",
+  "original": "Emily_Bront\u00eb_by_Patrick_Branwell_Bront\u00eb_restored.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Emily_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg"
+ },
+ {
+  "person": "auth-anne-bronte",
+  "displayName": "Anne Bront\u00eb",
+  "about": "English, 1820\u20131849. The Tenant of Wildfell Hall; Agnes Grey. Youngest of the three writing Bront\u00eb sisters.",
+  "original": "AnneBronte.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:AnneBronte.jpg"
+ },
+ {
+  "person": "auth-mary-shelley",
+  "displayName": "Mary Shelley",
+  "about": "English, 1797\u20131851. Frankenstein. Daughter of Mary Wollstonecraft.",
+  "original": "Mary_Wollstonecraft_Shelley_Rothwell.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif"
+ },
+ {
+  "person": "auth-eliot",
+  "displayName": "George Eliot",
+  "about": "English, 1819\u20131880. Middlemarch; Silas Marner. Pen name of Mary Ann Evans.",
+  "original": "George_Eliot,_por_Fran\u00e7ois_D'Albert_Durade.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:George_Eliot,_por_Fran%C3%A7ois_D%27Albert_Durade.jpg"
+ },
+ {
+  "person": "auth-dickinson",
+  "displayName": "Emily Dickinson",
+  "about": "American, 1830\u20131886. Reclusive poet; nearly 1,800 poems published mostly after her death.",
+  "original": "Black-white_photograph_of_Emily_Dickinson2.png",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png"
+ },
+ {
+  "person": "auth-gaskell",
+  "displayName": "Elizabeth Gaskell",
+  "about": "English, 1810\u20131865. North and South; Cranford. Wrote the first biography of Charlotte Bront\u00eb.",
+  "original": "Elizabeth_Gaskell_1832.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Elizabeth_Gaskell_1832.jpg"
+ },
+ {
+  "person": "auth-c-rossetti",
+  "displayName": "Christina Rossetti",
+  "about": "English, 1830\u20131894. Poet: Goblin Market; the carol 'In the Bleak Midwinter.'",
+  "original": "Christina_Rossetti_3.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Christina_Rossetti_3.jpg"
+ },
+ {
+  "person": "auth-ebb",
+  "displayName": "Elizabeth Barrett Browning",
+  "about": "English, 1806\u20131861. Poet: Sonnets from the Portuguese ('How do I love thee?'). Wife of poet Robert Browning.",
+  "original": "Elizabeth_Barrett_Browning.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Elizabeth_Barrett_Browning.jpg"
+ },
+ {
+  "person": "auth-stowe",
+  "displayName": "Harriet Beecher Stowe",
+  "about": "American, 1811\u20131896. Uncle Tom's Cabin. A Hartford neighbor of Mark Twain.",
+  "original": "Beecher-Stowe.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Beecher-Stowe.jpg"
+ },
+ {
+  "person": "auth-burney",
+  "displayName": "Frances Burney",
+  "about": "English, 1752\u20131840. Evelina; Cecilia. An influence on Jane Austen.",
+  "original": "Frances_d'Arblay_('Fanny_Burney')_by_Edward_Francisco_Burney.jpg",
+  "license": "Public domain",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Frances_d%27Arblay_(%27Fanny_Burney%27)_by_Edward_Francisco_Burney.jpg"
+ }
+]

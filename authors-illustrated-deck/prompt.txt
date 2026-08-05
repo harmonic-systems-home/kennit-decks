@@ -1,0 +1,49 @@
+Transform this illustration into a finely painted late-19th-century portrait illustration suitable for a premium author card game.
+
+Preserve the subject's exact facial features, expression, pose, hair shape, mustache, clothing, and overall composition from the original photograph. The result should be immediately recognizable as the same person, not a reinterpretation.
+
+Style the image as a traditional oil painting with:
+Soft, controlled brushwork rather than bold or flashy strokes.
+Visible paint texture only on close inspection.
+Naturalistic facial rendering with careful attention to wrinkles, eyes, hair, and mustache.
+Muted earth-tone palette: warm ivory, cream, umber, raw sienna, soft gray, and charcoal.
+Subtle highlights and gentle shadows.
+Low-to-moderate contrast.
+No dramatic rim lighting.
+No cinematic glow.
+No fantasy, heroic, or epic styling.
+
+Background:
+Replace the photographic backdrop with a simple painterly studio background.
+Soft gradients of dark brown, charcoal, and muted warm gray.
+Slight texture suggesting canvas and paint.
+Background should remain understated and not compete with the subject.
+Avoid bright orange, gold, blue, or high-saturation colors.
+No decorative elements, symbols, text, frames, borders, or card components.
+
+Painting references:
+Classical portrait paintings from the late 1800s.
+Magazine and book illustrations from the early 1900s.
+Refined portrait work rather than impressionism.
+Realistic and dignified rather than stylized.
+
+Final appearance:
+Distinguished author portrait.
+Warm, intelligent, approachable presence.
+Museum-quality painted illustration.
+Vertical composition.
+Clean portrait suitable for later placement into a card design.
+
+Negative prompts:
+No fantasy art.
+No heroic lighting.
+No glowing background.
+No modern digital art look.
+No exaggerated brush strokes.
+No caricature.
+No facial changes.
+No extra accessories.
+No text.
+No frame.
+No card layout.
+No dramatic color effects.

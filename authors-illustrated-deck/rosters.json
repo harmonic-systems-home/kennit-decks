@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "Which authors go in which build of the illustrated deck. `build_illustrated_deck.py",
+    "--roster <name>` picks one; --all-rosters builds every entry here.",
+    "",
+    "Each roster gets its OWN deckId, and person ids are namespaced from it, so a user",
+    "can hold several of these at once without them colliding. That matters: StableID",
+    "hashes a manifest person id under a fixed namespace with no deck component, and",
+    "LinkService resolves a person by scanning every Person in the store, so two decks",
+    "sharing a person id can cross-wire each other's relationship links.",
+    "",
+    "`people: null` means everyone in sources.json."
+  ],
+  "full": {
+    "deckId": "authors-illustrated",
+    "name": "Authors (Illustrated)",
+    "description": "The Authors roster with painted portraits, in the style of the old author card games. Most are AI-painted from a public-domain photograph of the author; a few authors were painted from life in their own century, and those originals are used as they are. build-log-full.json records which is which, with each source and its Wikimedia Commons page.",
+    "outFile": "Authors-Illustrated.kennitdeck",
+    "people": null
+  },
+  "classic13": {
+    "deckId": "authors-illustrated-13",
+    "name": "Authors (Illustrated, 13)",
+    "description": "Thirteen authors with painted portraits, in the style of the old author card games \u2014 the size of the original 1861 deck, but chosen for names still widely recognised today. Most are AI-painted from a public-domain photograph of the author; a few authors were painted from life in their own century, and those originals are used as they are. build-log-classic13.json records which is which.",
+    "outFile": "Authors-Illustrated-13.kennitdeck",
+    "_note": [
+      "Thirteen to match the size of the 1861 Game of Authors deck, NOT its roster \u2014",
+      "reverting to the historical thirteen would undo the gender balance and would also",
+      "keep some of the least-read names in the set (Scott and Cooper have faded further",
+      "than most of the women added for balance). Picked instead for present-day",
+      "recognition, which is what a flavour deck on the website wants.",
+      "Edit this list freely; the build validates every id against sources.json."
+    ],
+    "people": [
+      "auth-shakespeare",
+      "auth-dickens",
+      "auth-twain",
+      "auth-poe",
+      "auth-stevenson",
+      "auth-hawthorne",
+      "auth-austen",
+      "auth-mary-shelley",
+      "auth-dickinson",
+      "auth-charlotte-bronte",
+      "auth-emily-bronte",
+      "auth-alcott",
+      "auth-stowe"
+    ]
+  }
+}

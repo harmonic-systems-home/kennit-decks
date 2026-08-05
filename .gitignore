@@ -1,0 +1,12 @@
+# Built decks — regenerate with the per-deck build script, or take them from a
+# release. Not tracked: they're large binaries that change whenever a source image
+# or an encoder setting does.
+*.kennitdeck
+
+# Per-deck build scratch.
+**/.build_maps/
+**/.build_deck/
+
+.DS_Store
+__pycache__/
+*.pyc
