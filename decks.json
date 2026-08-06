@@ -76,6 +76,30 @@
       ]
     },
     {
+      "slug": "mx-states-maps",
+      "title": "Mexican States",
+      "description": "Guess the Mexican state from its relief map; the reveal stars the capital and names its largest cities.",
+      "subjects": 32,
+      "imageReveal": true,
+      "bytes": 6202181,
+      "sha256": "4a5fa89735ea9114fb8954ca318749e991d30a5c795075a579c34bce09914b1c",
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "Aguascalientes"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Guanajuato"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Puebla"
+        }
+      ]
+    },
+    {
       "slug": "us-presidents-deck",
       "title": "US Presidents",
       "description": "All 45 US presidents in order, with term notes, family ties, and a succession chain. Demo deck.",
@@ -106,8 +130,8 @@
       "description": "Guess the state from its relief map; the reveal stars the capital and names its largest cities.",
       "subjects": 50,
       "imageReveal": true,
-      "bytes": 8269383,
-      "sha256": "3bb6411da18f1e506198950474c3eebbe4e5bfc07cf8fe5edbf022292dff978e",
+      "bytes": 8444180,
+      "sha256": "83ed337335fccc0a09bf6492114541dce2edea9077926b6e1bac160cc4558e49",
       "updated": "2026-08-05",
       "previews": [
         {
