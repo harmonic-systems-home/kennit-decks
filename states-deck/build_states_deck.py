@@ -133,6 +133,27 @@ OVERLAY_LAYERS = "capital,cities"
 COASTAL = {"AK", "AL", "CA", "CT", "DE", "FL", "GA", "HI", "LA", "MA", "MD",
            "ME", "MS", "NC", "NH", "NJ", "NY", "OR", "RI", "SC", "TX", "VA", "WA"}
 
+# States rendered without --context, so no neighbouring regions are drawn or named.
+#
+# Alaska only, and the projection is the reason. Alaska crosses the antimeridian, so
+# maptool abandons the standard projection for a region-centred Albers fitted to its
+# own landmass — which leaves everything at the frame's edges sheared and rotated.
+# Naming a landmass that doesn't look like itself isn't context, it's noise, and no
+# amount of label placement fixes it.
+#
+# The rest was symptom. The names (MAGA BURYATDAN, CHUKCHI AUTONOMOUS OKRUG) are long
+# enough to need rotating, land over dark bathymetry where they have almost no
+# contrast, and are useless as a clue besides — nobody identifies Alaska by what is
+# across the Bering Strait from it. The neighbour outlines go with them, because
+# `--context` draws lines and names together; for Alaska that is no loss, since they
+# are admin borders over open ocean.
+#
+# This is a legibility call, not a difficulty one. Alaska is unmistakable from its
+# shape, so it is the one state that gives up nothing by losing its surroundings —
+# which is exactly why the list has one entry and shouldn't grow without the same
+# argument being true again.
+NO_CONTEXT = {"AK"}
+
 # Stamped into every asset's XMP by `stamp_credit`. Non-printing by design.
 CREDIT_LONG = "Built for Kennit (com.popperbiz.kennit)"
 
@@ -155,7 +176,8 @@ def run_maptool(args, code: str, base_png: Path, overlay_png: Path, env, toolset
     retrying on the maptool/GDAL flakiness that occasionally leaves an intermediate tile
     missing. Returns True only when BOTH files arrived: a base without its overlay is a
     card with no answer, which would otherwise sail through as a working state."""
-    cmd = ["maptool", *BASE_FLAGS, *MARK_FLAGS,
+    flags = [f for f in BASE_FLAGS if not (f == "--context" and code in NO_CONTEXT)]
+    cmd = ["maptool", *flags, *MARK_FLAGS,
            "--overlay-layers", OVERLAY_LAYERS, *extra, "--subdivision", code,
            "--width", str(args.width), "--font-scale", str(args.font_scale),
            "--out", str(base_png), "--overlay-out", str(overlay_png), "--quiet"]

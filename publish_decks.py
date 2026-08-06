@@ -190,10 +190,13 @@ def write_index(entries: list[dict], repo: str, dry_run: bool) -> None:
 
     for entry in entries:
         previous = old.get(entry["slug"], {})
-        # `disclosure` is the one field a human writes (DECK-FORMAT.md requires
-        # AI-generated imagery to be disclosed), so never clobber it.
-        if "disclosure" in previous:
-            entry["disclosure"] = previous["disclosure"]
+        # Hand-written fields. Everything else is read out of the built deck, but these
+        # are editorial and can't be derived: `disclosure` because DECK-FORMAT.md requires
+        # AI-generated imagery to be disclosed, `builtIn` because whether a deck ships
+        # inside the app is a fact about the app, not about the file. Never clobber them.
+        for field in ("disclosure", "builtIn"):
+            if field in previous:
+                entry[field] = previous[field]
         # An unchanged deck keeps its original publication date.
         if previous.get("sha256") == entry["sha256"]:
             entry["updated"] = previous.get("updated", entry["updated"])

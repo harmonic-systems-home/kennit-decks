@@ -3,6 +3,31 @@
   "repo": "harmonic-systems-home/kennit-decks",
   "decks": [
     {
+      "slug": "authors-deck",
+      "title": "Authors",
+      "description": "The classic Game of Authors roster (1861) plus women writers for balance. Demo deck.",
+      "subjects": 25,
+      "imageReveal": false,
+      "bytes": 2867109,
+      "sha256": "d1430e23b8211f71ad5eb8741aaa5c6182e4569020c6a590ba76b93941931b64",
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "Mark Twain"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Henry Wadsworth Longfellow"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Anne Brontë"
+        }
+      ],
+      "builtIn": true
+    },
+    {
       "slug": "authors-illustrated",
       "title": "Authors (Illustrated)",
       "description": "The Authors roster with painted portraits, in the style of the old author card games. Most are AI-painted from a public-domain photograph of the author; a few authors were painted from life in their own century, and those originals are used as they are. build-log-full.json records which is which, with each source and its Wikimedia Commons page.",
@@ -49,6 +74,31 @@
           "name": "Emily Dickinson"
         }
       ]
+    },
+    {
+      "slug": "us-presidents-deck",
+      "title": "US Presidents",
+      "description": "All 45 US presidents in order, with term notes, family ties, and a succession chain. Demo deck.",
+      "subjects": 45,
+      "imageReveal": false,
+      "bytes": 5881335,
+      "sha256": "be31eeb343e9db50ae0c1abcb93b1ffea34715c57e2ecbec0b606895f68a2d3a",
+      "updated": "2026-08-05",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "George Washington"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Abraham Lincoln"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Franklin D. Roosevelt"
+        }
+      ],
+      "builtIn": true
     },
     {
       "slug": "us-states-maps",
