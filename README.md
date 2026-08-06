@@ -12,7 +12,7 @@ result with `python3 validate_deck.py your-deck.kennitdeck`.
 
 | deck | what it is |
 |---|---|
-| [`states-deck/`](states-deck/) | US states — guess the state from its relief map, reveal shows the capital and largest cities |
+| [`states-deck/`](states-deck/) | US and Mexican states — guess the state from its relief map, reveal shows the capital and largest cities. One builder, one deck per `--region` |
 | [`authors-illustrated-deck/`](authors-illustrated-deck/) | The Authors roster with painted portraits, in the style of the old author card games |
 
 ## Why these live outside the app repo

@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """
-Build the US-States image-reveal deck from the map-generation-toolset.
+Build a states-and-capitals image-reveal deck from the map-generation-toolset.
+
+One pipeline, one deck per `--region`; `regions.py` holds everything country-shaped
+(the roster, which subjects get bathymetry, the manifest's identity) and this file
+holds none of it.
+
+    python3 states-deck/build_states_deck.py --region us   # US States, 50
+    python3 states-deck/build_states_deck.py --region mx   # Mexican States, 32
 
 Re-runnable: as `maptool` evolves, re-run this to regenerate all maps and repackage
-a fresh `.kennitdeck`. For each of the 50 states it makes ONE maptool render that
-emits TWO files:
+a fresh `.kennitdeck`. For each subject it makes ONE maptool render that emits TWO
+files:
 
   * base     — clean relief map, no capital, no cities, no state label (guess it)
   * overlay  — a transparent image carrying only the starred capital and the three
@@ -29,32 +36,32 @@ marks were drawn, so a base map can drop a neighbour label it would otherwise ha
 kept. Alignment is worth more than that label.
 
 Usage:
-  python3 states-deck/build_states_deck.py
-  python3 states-deck/build_states_deck.py --skip-existing   # don't re-render maps already present
+  python3 states-deck/build_states_deck.py --region mx
+  python3 states-deck/build_states_deck.py --skip-existing   # keep maps already rendered
   python3 states-deck/build_states_deck.py --only OH,CA      # subset (debugging)
-  python3 states-deck/build_states_deck.py --width 1600 --jpeg-quality 90
+  python3 states-deck/build_states_deck.py --region mx --only JAL --width 1600
 
-Constant maptool flags (`BASE_FLAGS` — every render, prompt and reveal alike):
-  --country US          every subject is a US state
+Constant maptool flags (`BASE_FLAGS`, every render):
   --style relief        shaded relief + hypsometric colour ramp
   --context             draw and label the surrounding states/provinces
-  --exaggeration 10     vertical exaggeration; most states are too low-relief to
+  --exaggeration 10     vertical exaggeration; most subjects are too low-relief to
                         read at 1x
-  --view-pad 0.15       margin around the state as a fraction of its span. This is
+  --view-pad 0.15       margin around the subject as a fraction of its span. This is
                         the room the --context labels get placed in: at the 0.02
                         default they have nowhere to go and get dropped.
 
   --capital, --cities 3 the answer marks (`MARK_FLAGS`). Both name places, and a
-                        place name identifies the state outright, so neither may
+                        place name identifies the subject outright, so neither may
                         appear on the base map — `--overlay-layers capital,cities`
                         is what keeps them off it.
 
 Varying per render:
-  --subdivision CODE    the state
-  --bathymetry          ocean-coastal states only (`COASTAL`). It renders the sea
-                        floor, but it also pins the colour ramp's floor to sea
-                        level — which on a landlocked state just washes the
-                        terrain out, so those render without it.
+  --country / --subdivision   from the region and its roster
+  --bathymetry          the region's `coastal` set only. It renders the sea floor,
+                        but it also pins the colour ramp's floor to sea level —
+                        which on an inland subject just washes the terrain out, so
+                        those render without it.
+  --context             dropped for the region's `no_context` set
   --width / --font-scale / --out / --overlay-out / --quiet
 
 Requires: the `maptool` conda env (GDAL stack), `cwebp` (libwebp), and macOS `sips`
@@ -75,84 +82,27 @@ import time
 import zipfile
 from pathlib import Path
 
+from regions import REGIONS
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
 DEFAULT_TOOLSET = REPO.parent / "map-generation-toolset"
 DEFAULT_MAPTOOL_BIN = Path("/opt/homebrew/Caskroom/miniforge/base/envs/maptool/bin")
 
-# (USPS code, state name, capital). maptool stars the capital itself via --capital;
-# we also put it in `about` so the reveal teaches the capital name.
-STATES = [
-    ("AL", "Alabama", "Montgomery"), ("AK", "Alaska", "Juneau"),
-    ("AZ", "Arizona", "Phoenix"), ("AR", "Arkansas", "Little Rock"),
-    ("CA", "California", "Sacramento"), ("CO", "Colorado", "Denver"),
-    ("CT", "Connecticut", "Hartford"), ("DE", "Delaware", "Dover"),
-    ("FL", "Florida", "Tallahassee"), ("GA", "Georgia", "Atlanta"),
-    ("HI", "Hawaii", "Honolulu"), ("ID", "Idaho", "Boise"),
-    ("IL", "Illinois", "Springfield"), ("IN", "Indiana", "Indianapolis"),
-    ("IA", "Iowa", "Des Moines"), ("KS", "Kansas", "Topeka"),
-    ("KY", "Kentucky", "Frankfort"), ("LA", "Louisiana", "Baton Rouge"),
-    ("ME", "Maine", "Augusta"), ("MD", "Maryland", "Annapolis"),
-    ("MA", "Massachusetts", "Boston"), ("MI", "Michigan", "Lansing"),
-    ("MN", "Minnesota", "Saint Paul"), ("MS", "Mississippi", "Jackson"),
-    ("MO", "Missouri", "Jefferson City"), ("MT", "Montana", "Helena"),
-    ("NE", "Nebraska", "Lincoln"), ("NV", "Nevada", "Carson City"),
-    ("NH", "New Hampshire", "Concord"), ("NJ", "New Jersey", "Trenton"),
-    ("NM", "New Mexico", "Santa Fe"), ("NY", "New York", "Albany"),
-    ("NC", "North Carolina", "Raleigh"), ("ND", "North Dakota", "Bismarck"),
-    ("OH", "Ohio", "Columbus"), ("OK", "Oklahoma", "Oklahoma City"),
-    ("OR", "Oregon", "Salem"), ("PA", "Pennsylvania", "Harrisburg"),
-    ("RI", "Rhode Island", "Providence"), ("SC", "South Carolina", "Columbia"),
-    ("SD", "South Dakota", "Pierre"), ("TN", "Tennessee", "Nashville"),
-    ("TX", "Texas", "Austin"), ("UT", "Utah", "Salt Lake City"),
-    ("VT", "Vermont", "Montpelier"), ("VA", "Virginia", "Richmond"),
-    ("WA", "Washington", "Olympia"), ("WV", "West Virginia", "Charleston"),
-    ("WI", "Wisconsin", "Madison"), ("WY", "Wyoming", "Cheyenne"),
-]
-
-# maptool flags for the render; see the module docstring for what each one is doing.
-# Coastal states add --bathymetry. Tuned for legibility at the app's display size: no
-# counties (too cluttered at this size), no legend (the app overlays the state name),
-# larger fonts.
-BASE_FLAGS = ["--country", "US", "--style", "relief", "--context",
+# maptool flags shared by every render, in every region; see the module docstring for
+# what each one is doing. Tuned for legibility at the app's display size: no counties
+# (too cluttered at this size), no legend (the app overlays the subject's name), larger
+# fonts. `--context` is dropped for the subjects a region lists in `no_context`.
+BASE_FLAGS = ["--style", "relief", "--context",
               "--exaggeration", "10", "--view-pad", "0.15"]
 
 # The answer marks. `--cities` names the largest cities, and a city name gives the
-# state away outright — "Columbus" or "Cleveland" on a map you're meant to guess is
+# subject away outright — "Columbus" or "Cleveland" on a map you're meant to guess is
 # the answer, not a clue. Same for the capital star's label. They are rendered (so the
 # layout is solved with them present) but diverted to the overlay by OVERLAY_LAYERS,
 # which is what keeps them off the map being guessed from.
 MARK_FLAGS = ["--capital", "--cities", "3"]
 OVERLAY_LAYERS = "capital,cities"
-
-# States with an ocean coastline — the only ones that get --bathymetry, which draws
-# the sea floor offshore. It's a real cost elsewhere: it also forces the land colour
-# ramp to start at sea level, so a landlocked state's actual elevation range (Ohio:
-# ~170–500 m) occupies a thin slice of the ramp and renders as flat green. Great
-# Lakes shores are deliberately absent — a lake isn't sea floor.
-COASTAL = {"AK", "AL", "CA", "CT", "DE", "FL", "GA", "HI", "LA", "MA", "MD",
-           "ME", "MS", "NC", "NH", "NJ", "NY", "OR", "RI", "SC", "TX", "VA", "WA"}
-
-# States rendered without --context, so no neighbouring regions are drawn or named.
-#
-# Alaska only, and the projection is the reason. Alaska crosses the antimeridian, so
-# maptool abandons the standard projection for a region-centred Albers fitted to its
-# own landmass — which leaves everything at the frame's edges sheared and rotated.
-# Naming a landmass that doesn't look like itself isn't context, it's noise, and no
-# amount of label placement fixes it.
-#
-# The rest was symptom. The names (MAGA BURYATDAN, CHUKCHI AUTONOMOUS OKRUG) are long
-# enough to need rotating, land over dark bathymetry where they have almost no
-# contrast, and are useless as a clue besides — nobody identifies Alaska by what is
-# across the Bering Strait from it. The neighbour outlines go with them, because
-# `--context` draws lines and names together; for Alaska that is no loss, since they
-# are admin borders over open ocean.
-#
-# This is a legibility call, not a difficulty one. Alaska is unmistakable from its
-# shape, so it is the one state that gives up nothing by losing its surroundings —
-# which is exactly why the list has one entry and shouldn't grow without the same
-# argument being true again.
-NO_CONTEXT = {"AK"}
 
 # Stamped into every asset's XMP by `stamp_credit`. Non-printing by design.
 CREDIT_LONG = "Built for Kennit (com.popperbiz.kennit)"
@@ -170,24 +120,32 @@ def resolve_maptool_bin(arg: str | None) -> str | None:
              "--maptool-bin <env>/bin.")
 
 
-def run_maptool(args, code: str, base_png: Path, overlay_png: Path, env, toolset: Path,
-                extra: list[str], attempts: int = 4) -> bool:
-    """Render one state — base map and answer overlay, from a single placement solve —
+def run_maptool(args, region, code: str, base_png: Path, overlay_png: Path, env,
+                toolset: Path, extra: list[str], attempts: int = 4) -> bool:
+    """Render one subject — base map and answer overlay, from a single placement solve —
     retrying on the maptool/GDAL flakiness that occasionally leaves an intermediate tile
     missing. Returns True only when BOTH files arrived: a base without its overlay is a
-    card with no answer, which would otherwise sail through as a working state."""
-    flags = [f for f in BASE_FLAGS if not (f == "--context" and code in NO_CONTEXT)]
-    cmd = ["maptool", *flags, *MARK_FLAGS,
+    card with no answer, which would otherwise sail through as a working subject."""
+    flags = [f for f in BASE_FLAGS if not (f == "--context" and code in region.no_context)]
+    cmd = ["maptool", "--country", region.country, *flags, *MARK_FLAGS,
            "--overlay-layers", OVERLAY_LAYERS, *extra, "--subdivision", code,
            "--width", str(args.width), "--font-scale", str(args.font_scale),
            "--out", str(base_png), "--overlay-out", str(overlay_png), "--quiet"]
-    if code in COASTAL:
+    if code in region.coastal:
         cmd += ["--bathymetry"]
     last_err = ""
     for attempt in range(1, attempts + 1):
         proc = subprocess.run(cmd, cwd=str(toolset), env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         if proc.returncode == 0 and base_png.exists() and overlay_png.exists():
+            # A successful render can still have something to say. maptool warns on
+            # stderr when it can't place a label — and the capital's name IS the
+            # answer on a guessing deck, so that warning is the difference between a
+            # working card and a reveal that reveals nothing. Piping stderr and only
+            # showing it on failure would swallow exactly the message worth reading.
+            for line in (proc.stderr or "").splitlines():
+                if line.strip().startswith("!"):
+                    print(f"  {line.strip()}", flush=True)
             return True
         last_err = (proc.stderr or "").strip().splitlines()[-1:] or [""]
         print(f"    attempt {attempt}/{attempts} failed: {last_err[0][:120]}", flush=True)
@@ -280,12 +238,16 @@ def stamp_credit(dst: Path, env) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--region", choices=sorted(REGIONS), default="us",
+                    help="Which deck to build (see regions.py).")
     ap.add_argument("--toolset", default=str(DEFAULT_TOOLSET),
                     help="Path to the map-generation-toolset repo.")
     ap.add_argument("--maptool-bin", default=None,
                     help="Dir containing the maptool/GDAL binaries (the conda env bin).")
-    ap.add_argument("--out", default=str(SCRIPT_DIR / "US-State-Maps.kennitdeck"))
-    ap.add_argument("--maps-dir", default=str(SCRIPT_DIR / ".build_maps"))
+    ap.add_argument("--out", default=None,
+                    help="Output .kennitdeck [default: the region's own name, here].")
+    ap.add_argument("--maps-dir", default=None,
+                    help="Where the PNG masters live [default: .build_maps/<region>].")
     ap.add_argument("--width", type=int, default=1400,
                     help="maptool render width in px (~matches the app's review-card "
                          "display at retina).")
@@ -316,9 +278,12 @@ def main():
                          "--extra \"--font-scale 1.6\" once the generator supports it.")
     ap.add_argument("--skip-existing", action="store_true",
                     help="Skip rendering a map if its PNG already exists.")
-    ap.add_argument("--only", default=None, help="Comma-separated state codes (subset).")
+    ap.add_argument("--only", default=None,
+                    help="Comma-separated subdivision codes (subset). Matched loosely, "
+                         "so --only JAL finds MX-JAL.")
     args = ap.parse_args()
 
+    region = REGIONS[args.region]
     toolset = Path(args.toolset).resolve()
     if not (toolset / "maptool").exists():
         sys.exit(f"error: maptool toolset not found at {toolset}")
@@ -330,27 +295,35 @@ def main():
 
     extra = shlex.split(args.extra)
     only = {c.strip().upper() for c in args.only.split(",")} if args.only else None
-    states = [s for s in STATES if (only is None or s[0] in only)]
+    # Match a bare code as well as the full one, so --only JAL works where maptool
+    # wants MX-JAL and nobody has to remember which form this script takes.
+    states = [s for s in region.subjects
+              if only is None or s[0] in only or s[0].split("-")[-1] in only]
+    if only and not states:
+        sys.exit(f"error: --only matched nothing in region '{region.key}'")
 
-    maps_dir = Path(args.maps_dir)
+    # One directory per region: the two rosters are rendered with different flags, and
+    # a stale file from the other one has no business being picked up by --skip-existing.
+    maps_dir = Path(args.maps_dir) if args.maps_dir else SCRIPT_DIR / ".build_maps" / region.key
     maps_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Render each state once, emitting the base map and its answer overlay. A
-    #    persistent failure on one state skips it and is reported at the end (re-run
-    #    with --skip-existing to fill gaps) rather than aborting the whole batch.
+    # 1. Render each subject once, emitting the base map and its answer overlay. A
+    #    persistent failure on one skips it and is reported at the end (re-run with
+    #    --skip-existing to fill gaps) rather than aborting the whole batch.
     failed = []
     for i, (code, name, _cap) in enumerate(states, 1):
-        base_png = maps_dir / f"{code}_base.png"
-        overlay_png = maps_dir / f"{code}_overlay.png"
+        stem = region.slug(code).upper()
+        base_png = maps_dir / f"{stem}_base.png"
+        overlay_png = maps_dir / f"{stem}_overlay.png"
         if args.skip_existing and base_png.exists() and overlay_png.exists():
             continue
         print(f"[{i}/{len(states)}] {name} …", flush=True)
-        if not run_maptool(args, code, base_png, overlay_png, env, toolset, extra):
+        if not run_maptool(args, region, code, base_png, overlay_png, env, toolset, extra):
             failed.append(code)
         time.sleep(args.pace)
 
-    # 2. Encode the assets and assemble the manifest — only for states that have BOTH
-    #    files on disk, at the same size.
+    # 2. Encode the assets and assemble the manifest — only for subjects that have
+    #    BOTH files on disk, at the same size.
     work = maps_dir / "assets"
     if work.exists():
         shutil.rmtree(work)
@@ -365,8 +338,9 @@ def main():
     people = []
     skipped = []
     for code, name, cap in states:
-        base_png = maps_dir / f"{code}_base.png"
-        overlay_png = maps_dir / f"{code}_overlay.png"
+        stem = region.slug(code).upper()
+        base_png = maps_dir / f"{stem}_base.png"
+        overlay_png = maps_dir / f"{stem}_overlay.png"
         if not (base_png.exists() and overlay_png.exists()):
             skipped.append(name)
             continue
@@ -374,7 +348,7 @@ def main():
         # mismatch is a broken card rather than a cosmetic flaw. maptool renders both
         # from one figure and they have never disagreed — which is why this checks
         # instead of assuming: if that ever changes, it should surface as a named,
-        # skipped state and not as fifty subtly misplaced capitals.
+        # skipped subject and not as fifty subtly misplaced capitals.
         base_size = image_size(base_png)
         if image_size(overlay_png) != base_size:
             print(f"  ! {name}: overlay {image_size(overlay_png)} doesn't match base "
@@ -383,8 +357,8 @@ def main():
             continue
         resize = resize_args(*base_size, args.max_dimension)
 
-        base_out = f"{code}_base.{ext}"
-        overlay_out = f"{code}_overlay.{ext}"
+        base_out = f"{stem}_base.{ext}"
+        overlay_out = f"{stem}_overlay.{ext}"
         place_asset(base_png, work / base_out, args.format, args.quality, resize)
         place_asset(overlay_png, work / overlay_out, args.format, args.quality,
                     resize, lossless=True)
@@ -392,10 +366,10 @@ def main():
             stamp_credit(work / base_out, env)
             stamp_credit(work / overlay_out, env)
         people.append({
-            "id": f"state-{code.lower()}",
+            "id": region.subject_id(code),
             "displayName": name,
             "relationship": "",
-            "about": f"Capital: {cap}.",
+            "about": region.about_for(code, cap),
             "hint": "",
             "pronunciationText": "",
             "photos": [base_out, overlay_out],
@@ -406,10 +380,9 @@ def main():
         "format": "kennitdeck",
         "version": 1,
         "deck": {
-            "id": "us-states-maps",
-            "name": "US States",
-            "description": "Guess the state from its relief map; the reveal stars "
-                           "the capital and names its largest cities.",
+            "id": region.deck_id,
+            "name": region.deck_name,
+            "description": region.description,
             "imageReveal": True,
             # Published deck: arrives protected from casual editing (Deck.writeLocked).
             # Advisory only — one tap in the app turns it off — but it stops a stray
@@ -421,7 +394,7 @@ def main():
         },
     }
 
-    out = Path(args.out)
+    out = Path(args.out) if args.out else SCRIPT_DIR / region.out_name
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("manifest.json", json.dumps(manifest, indent=1))
         for person in people:
@@ -429,9 +402,9 @@ def main():
                 zf.write(work / fn, f"assets/{fn}")
 
     size_mb = out.stat().st_size / 1_000_000
-    print(f"\nWrote {out}  ({len(people)} states, {size_mb:.1f} MB)")
+    print(f"\nWrote {out}  ({len(people)} subjects, {size_mb:.1f} MB)")
     if skipped:
-        print(f"SKIPPED {len(skipped)} state(s) missing a map: {', '.join(skipped)}")
+        print(f"SKIPPED {len(skipped)} subject(s) missing a map: {', '.join(skipped)}")
         print("  → re-run with --skip-existing to retry just those.")
 
 
