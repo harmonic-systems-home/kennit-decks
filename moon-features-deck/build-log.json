@@ -16,7 +16,8 @@
    "sel_lat": 16.1774,
    "sel_lon": 59.1037,
    "diameter_km": 555.92,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Mare Fecunditatis",
@@ -24,7 +25,8 @@
    "sel_lat": -7.835,
    "sel_lon": 53.6691,
    "diameter_km": 840.35,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Mare Frigoris",
@@ -32,7 +34,8 @@
    "sel_lat": 57.5923,
    "sel_lon": -0.0064,
    "diameter_km": 1446.41,
-   "km_per_px": 3.65
+   "km_per_px": 3.65,
+   "landmarks": 5
   },
   {
    "name": "Mare Humorum",
@@ -40,7 +43,8 @@
    "sel_lat": -24.4785,
    "sel_lon": -38.5716,
    "diameter_km": 419.67,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Mare Imbrium",
@@ -48,7 +52,8 @@
    "sel_lat": 34.7244,
    "sel_lon": -14.9086,
    "diameter_km": 1145.53,
-   "km_per_px": 3.65
+   "km_per_px": 3.65,
+   "landmarks": 5
   },
   {
    "name": "Mare Nectaris",
@@ -56,7 +61,8 @@
    "sel_lat": -15.1852,
    "sel_lon": 34.6021,
    "diameter_km": 339.39,
-   "km_per_px": 2.04
+   "km_per_px": 2.04,
+   "landmarks": 5
   },
   {
    "name": "Mare Nubium",
@@ -64,7 +70,8 @@
    "sel_lat": -20.5894,
    "sel_lon": -17.2872,
    "diameter_km": 714.5,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Mare Serenitatis",
@@ -72,7 +79,8 @@
    "sel_lat": 27.2879,
    "sel_lon": 18.3596,
    "diameter_km": 674.28,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Mare Tranquillitatis",
@@ -80,7 +88,8 @@
    "sel_lat": 8.3487,
    "sel_lon": 30.8346,
    "diameter_km": 875.75,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Oceanus Procellarum",
@@ -88,7 +97,8 @@
    "sel_lat": 20.6714,
    "sel_lon": -56.6774,
    "diameter_km": 2592.24,
-   "km_per_px": 3.65
+   "km_per_px": 3.65,
+   "landmarks": 5
   },
   {
    "name": "Albategnius",
@@ -96,7 +106,8 @@
    "sel_lat": -11.24,
    "sel_lon": 4.0092,
    "diameter_km": 130.84,
-   "km_per_px": 0.79
+   "km_per_px": 0.79,
+   "landmarks": 5
   },
   {
    "name": "Alphonsus",
@@ -104,7 +115,8 @@
    "sel_lat": -13.3879,
    "sel_lon": -2.8463,
    "diameter_km": 110.54,
-   "km_per_px": 0.66
+   "km_per_px": 0.66,
+   "landmarks": 5
   },
   {
    "name": "Archimedes",
@@ -112,7 +124,8 @@
    "sel_lat": 29.7172,
    "sel_lon": -3.9931,
    "diameter_km": 81.04,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Aristarchus",
@@ -120,7 +133,8 @@
    "sel_lat": 23.7299,
    "sel_lon": -47.4901,
    "diameter_km": 39.99,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Aristillus",
@@ -128,7 +142,8 @@
    "sel_lat": 33.8808,
    "sel_lon": 1.2075,
    "diameter_km": 54.37,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Aristoteles",
@@ -136,7 +151,8 @@
    "sel_lat": 50.243,
    "sel_lon": 17.32,
    "diameter_km": 87.57,
-   "km_per_px": 0.53
+   "km_per_px": 0.53,
+   "landmarks": 2
   },
   {
    "name": "Arzachel",
@@ -144,7 +160,8 @@
    "sel_lat": -18.2643,
    "sel_lon": -1.9304,
    "diameter_km": 96.99,
-   "km_per_px": 0.58
+   "km_per_px": 0.58,
+   "landmarks": 4
   },
   {
    "name": "Atlas",
@@ -152,7 +169,8 @@
    "sel_lat": 46.7403,
    "sel_lon": 44.3816,
    "diameter_km": 88.12,
-   "km_per_px": 0.53
+   "km_per_px": 0.53,
+   "landmarks": 1
   },
   {
    "name": "Autolycus",
@@ -160,7 +178,8 @@
    "sel_lat": 30.6757,
    "sel_lon": 1.4858,
    "diameter_km": 38.88,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Bullialdus",
@@ -168,7 +187,8 @@
    "sel_lat": -20.7477,
    "sel_lon": -22.2632,
    "diameter_km": 60.72,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Cassini",
@@ -176,7 +196,8 @@
    "sel_lat": 40.2503,
    "sel_lon": 4.6437,
    "diameter_km": 56.88,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Catharina",
@@ -184,7 +205,8 @@
    "sel_lat": -17.9802,
    "sel_lon": 23.5521,
    "diameter_km": 98.77,
-   "km_per_px": 0.59
+   "km_per_px": 0.59,
+   "landmarks": 5
   },
   {
    "name": "Clavius",
@@ -192,7 +214,8 @@
    "sel_lat": -58.6228,
    "sel_lon": -14.7275,
    "diameter_km": 230.77,
-   "km_per_px": 1.38
+   "km_per_px": 1.38,
+   "landmarks": 5
   },
   {
    "name": "Cleomedes",
@@ -200,7 +223,8 @@
    "sel_lat": 27.6005,
    "sel_lon": 55.5005,
    "diameter_km": 130.77,
-   "km_per_px": 0.78
+   "km_per_px": 0.78,
+   "landmarks": 2
   },
   {
    "name": "Copernicus",
@@ -208,7 +232,8 @@
    "sel_lat": 9.6209,
    "sel_lon": -20.0786,
    "diameter_km": 96.07,
-   "km_per_px": 0.58
+   "km_per_px": 0.58,
+   "landmarks": 2
   },
   {
    "name": "Cyrillus",
@@ -216,7 +241,8 @@
    "sel_lat": -13.2913,
    "sel_lon": 24.0655,
    "diameter_km": 98.09,
-   "km_per_px": 0.59
+   "km_per_px": 0.59,
+   "landmarks": 3
   },
   {
    "name": "Endymion",
@@ -224,7 +250,8 @@
    "sel_lat": 53.6067,
    "sel_lon": 56.4832,
    "diameter_km": 122.1,
-   "km_per_px": 0.73
+   "km_per_px": 0.73,
+   "landmarks": 3
   },
   {
    "name": "Eratosthenes",
@@ -232,7 +259,8 @@
    "sel_lat": 14.4737,
    "sel_lon": -11.3162,
    "diameter_km": 58.77,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 2
   },
   {
    "name": "Eudoxus",
@@ -240,7 +268,8 @@
    "sel_lat": 44.2656,
    "sel_lon": 16.2257,
    "diameter_km": 70.16,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 2
   },
   {
    "name": "Fracastorius",
@@ -248,7 +277,8 @@
    "sel_lat": -21.3587,
    "sel_lon": 33.0703,
    "diameter_km": 120.58,
-   "km_per_px": 0.72
+   "km_per_px": 0.72,
+   "landmarks": 5
   },
   {
    "name": "Gassendi",
@@ -256,7 +286,8 @@
    "sel_lat": -17.5546,
    "sel_lon": -39.9637,
    "diameter_km": 111.39,
-   "km_per_px": 0.67
+   "km_per_px": 0.67,
+   "landmarks": 2
   },
   {
    "name": "Grimaldi",
@@ -264,7 +295,8 @@
    "sel_lat": -5.38,
    "sel_lon": -68.36,
    "diameter_km": 235.0,
-   "km_per_px": 1.41
+   "km_per_px": 1.41,
+   "landmarks": 5
   },
   {
    "name": "Hercules",
@@ -272,7 +304,8 @@
    "sel_lat": 46.8219,
    "sel_lon": 39.2135,
    "diameter_km": 68.32,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Hipparchus",
@@ -280,7 +313,8 @@
    "sel_lat": -5.3565,
    "sel_lon": 4.9133,
    "diameter_km": 143.95,
-   "km_per_px": 0.86
+   "km_per_px": 0.86,
+   "landmarks": 5
   },
   {
    "name": "Kepler",
@@ -288,7 +322,8 @@
    "sel_lat": 8.121,
    "sel_lon": -38.0087,
    "diameter_km": 29.49,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Langrenus",
@@ -296,7 +331,8 @@
    "sel_lat": -8.8604,
    "sel_lon": 61.038,
    "diameter_km": 131.98,
-   "km_per_px": 0.79
+   "km_per_px": 0.79,
+   "landmarks": 2
   },
   {
    "name": "Longomontanus",
@@ -304,7 +340,8 @@
    "sel_lat": -49.5516,
    "sel_lon": -21.8793,
    "diameter_km": 145.5,
-   "km_per_px": 0.87
+   "km_per_px": 0.87,
+   "landmarks": 5
   },
   {
    "name": "Macrobius",
@@ -312,7 +349,8 @@
    "sel_lat": 21.2556,
    "sel_lon": 45.9702,
    "diameter_km": 62.79,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Maginus",
@@ -320,7 +358,8 @@
    "sel_lat": -50.0337,
    "sel_lon": -5.9837,
    "diameter_km": 155.58,
-   "km_per_px": 0.93
+   "km_per_px": 0.93,
+   "landmarks": 5
   },
   {
    "name": "Mare Vaporum",
@@ -328,7 +367,8 @@
    "sel_lat": 13.2,
    "sel_lon": 4.09,
    "diameter_km": 242.46,
-   "km_per_px": 1.45
+   "km_per_px": 1.45,
+   "landmarks": 5
   },
   {
    "name": "Maurolycus",
@@ -336,7 +376,8 @@
    "sel_lat": -41.7719,
    "sel_lon": 13.9201,
    "diameter_km": 115.35,
-   "km_per_px": 0.69
+   "km_per_px": 0.69,
+   "landmarks": 4
   },
   {
    "name": "Palus Epidemiarum",
@@ -344,7 +385,8 @@
    "sel_lat": -31.9959,
    "sel_lon": -27.5433,
    "diameter_km": 300.38,
-   "km_per_px": 1.8
+   "km_per_px": 1.8,
+   "landmarks": 5
   },
   {
    "name": "Palus Somnii",
@@ -352,7 +394,8 @@
    "sel_lat": 13.6881,
    "sel_lon": 44.7247,
    "diameter_km": 163.45,
-   "km_per_px": 0.98
+   "km_per_px": 0.98,
+   "landmarks": 5
   },
   {
    "name": "Petavius",
@@ -360,7 +403,8 @@
    "sel_lat": -25.3914,
    "sel_lon": 60.7776,
    "diameter_km": 184.06,
-   "km_per_px": 1.1
+   "km_per_px": 1.1,
+   "landmarks": 5
   },
   {
    "name": "Piccolomini",
@@ -368,7 +412,8 @@
    "sel_lat": -29.6998,
    "sel_lon": 32.1986,
    "diameter_km": 87.58,
-   "km_per_px": 0.53
+   "km_per_px": 0.53,
+   "landmarks": 2
   },
   {
    "name": "Plato",
@@ -376,7 +421,8 @@
    "sel_lat": 51.6192,
    "sel_lon": -9.3825,
    "diameter_km": 100.68,
-   "km_per_px": 0.6
+   "km_per_px": 0.6,
+   "landmarks": 5
   },
   {
    "name": "Posidonius",
@@ -384,7 +430,8 @@
    "sel_lat": 31.8783,
    "sel_lon": 29.9913,
    "diameter_km": 95.06,
-   "km_per_px": 0.57
+   "km_per_px": 0.57,
+   "landmarks": 0
   },
   {
    "name": "Ptolemaeus",
@@ -392,7 +439,8 @@
    "sel_lat": -9.1605,
    "sel_lon": -1.8373,
    "diameter_km": 153.67,
-   "km_per_px": 0.92
+   "km_per_px": 0.92,
+   "landmarks": 5
   },
   {
    "name": "Sinus Iridum",
@@ -400,7 +448,8 @@
    "sel_lat": 45.0101,
    "sel_lon": -31.6653,
    "diameter_km": 249.29,
-   "km_per_px": 1.5
+   "km_per_px": 1.5,
+   "landmarks": 5
   },
   {
    "name": "Sinus Medii",
@@ -408,7 +457,8 @@
    "sel_lat": 1.63,
    "sel_lon": 1.03,
    "diameter_km": 286.67,
-   "km_per_px": 1.72
+   "km_per_px": 1.72,
+   "landmarks": 5
   },
   {
    "name": "Sinus Roris",
@@ -416,7 +466,8 @@
    "sel_lat": 50.2613,
    "sel_lon": -50.8588,
    "diameter_km": 195.04,
-   "km_per_px": 1.17
+   "km_per_px": 1.17,
+   "landmarks": 5
   },
   {
    "name": "Theophilus",
@@ -424,7 +475,8 @@
    "sel_lat": -11.4524,
    "sel_lon": 26.2847,
    "diameter_km": 98.59,
-   "km_per_px": 0.59
+   "km_per_px": 0.59,
+   "landmarks": 3
   },
   {
    "name": "Tycho",
@@ -432,7 +484,8 @@
    "sel_lat": -43.2958,
    "sel_lon": -11.2153,
    "diameter_km": 85.29,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Vendelinus",
@@ -440,7 +493,8 @@
    "sel_lat": -16.4576,
    "sel_lon": 61.5456,
    "diameter_km": 141.21,
-   "km_per_px": 0.85
+   "km_per_px": 0.85,
+   "landmarks": 3
   },
   {
    "name": "Walther",
@@ -448,7 +502,8 @@
    "sel_lat": -33.2485,
    "sel_lon": 0.6156,
    "diameter_km": 134.23,
-   "km_per_px": 0.81
+   "km_per_px": 0.81,
+   "landmarks": 5
   },
   {
    "name": "Billy",
@@ -456,7 +511,8 @@
    "sel_lat": -13.8324,
    "sel_lon": -50.2382,
    "diameter_km": 45.57,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 2
   },
   {
    "name": "Cassini A",
@@ -464,7 +520,8 @@
    "sel_lat": 40.5138,
    "sel_lon": 4.7756,
    "diameter_km": 16.76,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Cassini B",
@@ -472,7 +529,8 @@
    "sel_lat": 40.0219,
    "sel_lon": 3.8713,
    "diameter_km": 9.42,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Cassini C",
@@ -480,7 +538,8 @@
    "sel_lat": 41.7576,
    "sel_lon": 7.8028,
    "diameter_km": 13.79,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Davy",
@@ -488,7 +547,8 @@
    "sel_lat": -11.847,
    "sel_lon": -8.1491,
    "diameter_km": 33.94,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Fra Mauro",
@@ -496,7 +556,8 @@
    "sel_lat": -6.061,
    "sel_lon": -16.9738,
    "diameter_km": 96.76,
-   "km_per_px": 0.58
+   "km_per_px": 0.58,
+   "landmarks": 1
   },
   {
    "name": "Furnerius",
@@ -504,7 +565,8 @@
    "sel_lat": -36.0038,
    "sel_lon": 60.5383,
    "diameter_km": 135.03,
-   "km_per_px": 0.81
+   "km_per_px": 0.81,
+   "landmarks": 2
   },
   {
    "name": "Gemma Frisius",
@@ -512,7 +574,8 @@
    "sel_lat": -34.3285,
    "sel_lon": 13.3685,
    "diameter_km": 88.54,
-   "km_per_px": 0.53
+   "km_per_px": 0.53,
+   "landmarks": 1
   },
   {
    "name": "Hippalus",
@@ -520,7 +583,8 @@
    "sel_lat": -24.9186,
    "sel_lon": -30.4173,
    "diameter_km": 57.36,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "J. Herschel",
@@ -528,7 +592,8 @@
    "sel_lat": 62.3139,
    "sel_lon": -41.8586,
    "diameter_km": 154.44,
-   "km_per_px": 0.93
+   "km_per_px": 0.93,
+   "landmarks": 5
   },
   {
    "name": "Lacus Mortis",
@@ -536,7 +601,8 @@
    "sel_lat": 45.1348,
    "sel_lon": 27.3191,
    "diameter_km": 158.78,
-   "km_per_px": 0.95
+   "km_per_px": 0.95,
+   "landmarks": 5
   },
   {
    "name": "Manilius",
@@ -544,7 +610,8 @@
    "sel_lat": 14.452,
    "sel_lon": 9.0737,
    "diameter_km": 38.34,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Messier",
@@ -552,7 +619,8 @@
    "sel_lat": -1.9038,
    "sel_lon": 47.6533,
    "diameter_km": 13.8,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Messier A",
@@ -560,7 +628,8 @@
    "sel_lat": -2.027,
    "sel_lon": 46.9433,
    "diameter_km": 11.03,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Mitchell",
@@ -568,7 +637,8 @@
    "sel_lat": 49.7696,
    "sel_lon": 20.171,
    "diameter_km": 32.15,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Mons Hadley",
@@ -576,7 +646,8 @@
    "sel_lat": 26.6948,
    "sel_lon": 4.1183,
    "diameter_km": 26.4,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Mons Pico",
@@ -584,7 +655,8 @@
    "sel_lat": 45.82,
    "sel_lon": -8.87,
    "diameter_km": 24.42,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Mons Piton",
@@ -592,7 +664,8 @@
    "sel_lat": 40.7167,
    "sel_lon": -0.9227,
    "diameter_km": 22.5,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 5
   },
   {
    "name": "Montes Alpes",
@@ -600,7 +673,8 @@
    "sel_lat": 48.36,
    "sel_lon": -0.58,
    "diameter_km": 334.48,
-   "km_per_px": 2.01
+   "km_per_px": 2.01,
+   "landmarks": 5
   },
   {
    "name": "Montes Apenninus",
@@ -608,7 +682,8 @@
    "sel_lat": 19.8714,
    "sel_lon": 0.0253,
    "diameter_km": 599.67,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Palus Putredinis",
@@ -616,7 +691,8 @@
    "sel_lat": 27.356,
    "sel_lon": 0.0039,
    "diameter_km": 180.45,
-   "km_per_px": 1.08
+   "km_per_px": 1.08,
+   "landmarks": 5
   },
   {
    "name": "Picard",
@@ -624,7 +700,8 @@
    "sel_lat": 14.5663,
    "sel_lon": 54.724,
    "diameter_km": 22.35,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 4
   },
   {
    "name": "Pitatus",
@@ -632,7 +709,8 @@
    "sel_lat": -29.8816,
    "sel_lon": -13.5269,
    "diameter_km": 100.63,
-   "km_per_px": 0.6
+   "km_per_px": 0.6,
+   "landmarks": 5
   },
   {
    "name": "Plinius",
@@ -640,7 +718,8 @@
    "sel_lat": 15.3569,
    "sel_lon": 23.6067,
    "diameter_km": 41.31,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 2
   },
   {
    "name": "Promontorium Agarum",
@@ -648,7 +727,8 @@
    "sel_lat": 13.8717,
    "sel_lon": 65.7342,
    "diameter_km": 62.46,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 1
   },
   {
    "name": "Promontorium Heraclides",
@@ -656,7 +736,8 @@
    "sel_lat": 40.5986,
    "sel_lon": -34.0972,
    "diameter_km": 50.0,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 4
   },
   {
    "name": "Promontorium Laplace",
@@ -664,7 +745,8 @@
    "sel_lat": 46.8449,
    "sel_lon": -25.5077,
    "diameter_km": 50.0,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 3
   },
   {
    "name": "Reiner Gamma",
@@ -672,7 +754,8 @@
    "sel_lat": 7.3853,
    "sel_lon": -58.9583,
    "diameter_km": 73.44,
-   "km_per_px": 0.52
+   "km_per_px": 0.52,
+   "landmarks": 2
   },
   {
    "name": "Rima Hyginus",
@@ -680,7 +763,8 @@
    "sel_lat": 7.6164,
    "sel_lon": 6.7746,
    "diameter_km": 203.96,
-   "km_per_px": 1.22
+   "km_per_px": 1.22,
+   "landmarks": 5
   },
   {
    "name": "Rupes Altai",
@@ -688,7 +772,8 @@
    "sel_lat": -24.3176,
    "sel_lon": 23.124,
    "diameter_km": 545.19,
-   "km_per_px": 2.3
+   "km_per_px": 2.3,
+   "landmarks": 5
   },
   {
    "name": "Rupes Recta",
@@ -696,7 +781,8 @@
    "sel_lat": -21.6748,
    "sel_lon": -7.7019,
    "diameter_km": 115.95,
-   "km_per_px": 0.7
+   "km_per_px": 0.7,
+   "landmarks": 5
   },
   {
    "name": "Schickard",
@@ -704,7 +790,8 @@
    "sel_lat": -44.3793,
    "sel_lon": -55.1052,
    "diameter_km": 212.18,
-   "km_per_px": 1.27
+   "km_per_px": 1.27,
+   "landmarks": 5
   },
   {
    "name": "Sinus Aestuum",
@@ -712,7 +799,8 @@
    "sel_lat": 12.0976,
    "sel_lon": -8.3396,
    "diameter_km": 316.5,
-   "km_per_px": 1.9
+   "km_per_px": 1.9,
+   "landmarks": 5
   },
   {
    "name": "Vallis Alpes",
@@ -720,7 +808,8 @@
    "sel_lat": 49.2088,
    "sel_lon": 3.6314,
    "diameter_km": 155.42,
-   "km_per_px": 0.93
+   "km_per_px": 0.93,
+   "landmarks": 5
   },
   {
    "name": "Vallis Schröteri",
@@ -728,7 +817,8 @@
    "sel_lat": 26.1555,
    "sel_lon": -51.5805,
    "diameter_km": 185.32,
-   "km_per_px": 1.11
+   "km_per_px": 1.11,
+   "landmarks": 3
   }
  ]
 }

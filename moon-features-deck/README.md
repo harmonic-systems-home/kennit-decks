@@ -5,7 +5,9 @@ image-reveal deck: learn to recognise each one before looking for it at the eyep
 
 - **Prompt:** the region around the feature as seen from Earth (north up, Mare Crisium to the
   right), under a low morning Sun so the relief shows, with the feature ringed. The ring is
-  foreshortened like the feature, so a crater near the limb gets an oval.
+  foreshortened like the feature, so a crater near the limb gets an oval. For context, up to five
+  larger neighbours (maria, big craters, ranges; never the answer or anything sharing its name) are
+  named in small white type, and a full-Moon locator in the corner boxes where the view sits on the disc.
 - **Reveal:** a transparent overlay with the name (the app composites it over the prompt).
 - **Card text:** the kind of feature and its program level (naked-eye, binocular, telescope) as the
   prompt; size, position, the lunar day it is best seen near the terminator, and the program's own

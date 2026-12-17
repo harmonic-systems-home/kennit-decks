@@ -162,7 +162,109 @@ def draw_ring(img: Image.Image, pos, r: float, f: dict | None = None):
         d.line(pts, fill=col, width=ww, joint="curve")
 
 
-def label_overlay(size: int, pos, r: float, text: str) -> Image.Image:
+# ---- context: a locator disc and the names of nearby landmarks ------------------------------------
+LANDMARK_TYPES = {"Crater", "Mare", "Oceanus", "Sinus", "Lacus", "Palus", "Montes", "Mons", "Vallis", "Rupes", "Promontorium"}
+
+
+def full_disc(color, size: int) -> Image.Image:
+    """The whole Earth-facing disc at full Moon (albedo only): the maria are the beginner's map."""
+    xs = np.linspace(-1.02, 1.02, size)
+    X, Y = np.meshgrid(xs, -xs)
+    rho2 = X ** 2 + Y ** 2
+    Z = np.sqrt(np.clip(1.0 - rho2, 0, 1))
+    lat = np.degrees(np.arcsin(np.clip(Y, -1, 1)))
+    lon = np.degrees(np.arctan2(X, Z))
+    a = bilinear(color, lat, lon).mean(-1)
+    a = np.clip((a - 0.08) / 0.42, 0, 1) ** 0.8 * (0.55 + 0.45 * Z)   # a little limb darkening
+    rgba = np.zeros((size, size, 4), np.uint8)
+    rgba[..., :3] = (a[..., None] * 235).astype(np.uint8)
+    rgba[..., 3] = np.where(rho2 < 1.0, 255, 0).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
+
+
+def to_px(lat: float, lon: float, cx: float, cy: float, half: float, size: int):
+    la, lo = math.radians(lat), math.radians(lon)
+    x, y = math.cos(la) * math.sin(lo), math.sin(la)
+    return (x - (cx - half)) / (2 * half) * (size - 1), ((cy + half) - y) / (2 * half) * (size - 1)
+
+
+def inset_box(f: dict, size: int, pos) -> tuple[int, int, int]:
+    """(left, top, side) of the locator: in the corner farthest from the feature."""
+    side = round(size * 0.27)
+    m = round(size * 0.02)
+    corners = [(m, m), (size - side - m, m), (m, size - side - m), (size - side - m, size - side - m)]
+    x, y = pos
+    l, t = max(corners, key=lambda c: (c[0] + side / 2 - x) ** 2 + (c[1] + side / 2 - y) ** 2)
+    return l, t, side
+
+
+def draw_inset(img: Image.Image, disc: Image.Image, box, window):
+    l, t, side = box
+    cx, cy, half = window
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((l - 3, t - 3, l + side + 3, t + side + 3), radius=10, fill=(12, 12, 14), outline=(90, 90, 96), width=2)
+    img.paste(disc.resize((side, side), Image.LANCZOS), (l, t), disc.resize((side, side), Image.LANCZOS))
+    k = side / 2.04                                          # disc pixels per Moon radius
+    o = l + side / 2, t + side / 2
+    bx0, by0 = o[0] + (cx - half) * k, o[1] - (cy + half) * k
+    bx1, by1 = o[0] + (cx + half) * k, o[1] - (cy - half) * k
+    if bx1 - bx0 < 10:                                       # keep a tiny window visible
+        c = ((bx0 + bx1) / 2, (by0 + by1) / 2); bx0, by0, bx1, by1 = c[0] - 5, c[1] - 5, c[0] + 5, c[1] + 5
+    for col, w in (((0, 0, 0), 5), ((255, 204, 51), 3)):
+        d.rectangle((bx0, by0, bx1, by1), outline=col, width=w)
+
+
+def first_word(n: str) -> str:
+    return n.split()[0].lower()
+
+
+def draw_landmarks(img: Image.Image, target: dict, window, pos, r: float, avoid, others: list[dict]):
+    """Name up to five larger neighbours (never the target, nor anything sharing its name) in small white
+    type, so a beginner can find the way from a mare or a big crater they already know."""
+    cx, cy, half = window
+    size = img.width
+    d = ImageDraw.Draw(img)
+    fnt = font(max(20, size // 38))
+    taken = [(pos[0] - r, pos[1] - r, pos[0] + r, pos[1] + r)]
+    if avoid:
+        l, t, side = avoid
+        taken.append((l - 8, t - 8, l + side + 8, t + side + 8))
+    tw0 = first_word(target["name"])
+    cands = []
+    for o in others:
+        g = o.get("gazetteer") or {}
+        if o["name"] == target["name"] or g.get("type") not in LANDMARK_TYPES or "sel_lat" not in g:
+            continue
+        if first_word(o["name"]) == tw0 or first_word(target["name"]) in o["name"].lower():
+            continue
+        dkm = g.get("diameter_km") or 0
+        if g["type"] == "Crater" and dkm < 45:
+            continue
+        la, lo = math.radians(g["sel_lat"]), math.radians(g["sel_lon"])
+        if math.cos(la) * math.cos(lo) < 0.12:
+            continue
+        x, y = to_px(g["sel_lat"], g["sel_lon"], cx, cy, half, size)
+        if not (0.04 * size < x < 0.96 * size and 0.04 * size < y < 0.96 * size):
+            continue
+        big = g["type"] in ("Mare", "Oceanus")
+        cands.append((-(dkm + (5000 if big else 0)), o["name"], x, y))
+    placed = 0
+    for _, name, x, y in sorted(cands):
+        tw, th = d.textbbox((0, 0), name, font=fnt)[2:]
+        bb = (x - tw / 2 - 4, y - th / 2 - 4, x + tw / 2 + 4, y + th / 2 + 4)
+        if bb[0] < 4 or bb[2] > size - 4 or bb[1] < 4 or bb[3] > size - 4:
+            continue
+        if any(not (bb[2] < a[0] or bb[0] > a[2] or bb[3] < a[1] or bb[1] > a[3]) for a in taken):
+            continue
+        d.text((bb[0] + 4, bb[1] + 4), name, font=fnt, fill=(235, 235, 240), stroke_width=3, stroke_fill=(0, 0, 0))
+        taken.append(bb)
+        placed += 1
+        if placed == 5:
+            break
+    return placed
+
+
+def label_overlay(size: int, pos, r: float, text: str, avoid=None) -> Image.Image:
     ov = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     fnt = font(max(28, size // 22))
@@ -170,6 +272,10 @@ def label_overlay(size: int, pos, r: float, text: str) -> Image.Image:
     tw, th = d.textbbox((0, 0), text, font=fnt)[2:]
     tx = x + r + 10 if x + r + 10 + tw < size - 8 else x - r - 10 - tw
     ty = min(max(8, y - th / 2), size - th - 8)
+    if avoid:                                                # don't print the name over the locator
+        l, t, side = avoid
+        if tx < l + side + 8 and tx + tw > l - 8 and ty < t + side + 8 and ty + th > t - 8:
+            ty = t + side + 12 if t < size / 2 else t - th - 12
     d.text((tx, ty), text, font=fnt, fill=(255, 204, 51, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
     return ov
 
@@ -192,6 +298,10 @@ def sunrise_day(lon: float) -> float:
 def slug(name: str) -> str:
     s = name.lower().replace("ö", "o").replace("é", "e").replace(".", "")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def all_features() -> list[dict]:
+    return json.loads((LUNAR / "catalog/features.json").read_text())["features"]
 
 
 def subjects():
@@ -233,6 +343,8 @@ def main():
     a = ap.parse_args()
     color, elev = load_maps()
     subs = subjects()
+    others = all_features()
+    disc = full_disc(color, 600)
     if a.only:
         keep = {x.strip() for x in a.only.split(",")}
         subs = [s for s in subs if s["name"] in keep]
@@ -241,16 +353,21 @@ def main():
     for s in subs:
         img, pos, r, kmpx = render(color, elev, s, a.size)
         base = Image.fromarray(img, "RGB")
+        window = view_window(s)
+        box = inset_box(s, a.size, pos) if window[2] < 0.9 else None
+        n_land = draw_landmarks(base, s, window, pos, r, box, others)
         draw_ring(base, pos, r, s)
+        if box:
+            draw_inset(base, disc, box, window)
         sid = slug(s["name"])
         assets[f"{sid}.webp"] = webp(base)
-        assets[f"{sid}-name.webp"] = webp(label_overlay(a.size, pos, r, s["name"]), alpha=True)
+        assets[f"{sid}-name.webp"] = webp(label_overlay(a.size, pos, r, s["name"], box), alpha=True)
         prompt = f"{kind_of(s)} · {LEVEL_TEXT.get(s['level'], s['level'])} level"
         assert s["name"].lower() not in prompt.lower()
         people.append({"id": f"{DECK_ID}-{sid}", "displayName": s["name"], "relationship": prompt,
                        "about": about(s), "photos": [f"{sid}.webp", f"{sid}-name.webp"]})
         log.append({"name": s["name"], "gazetteer_id": s.get("id"), "sel_lat": s["sel_lat"], "sel_lon": s["sel_lon"],
-                    "diameter_km": s.get("diameter_km"), "km_per_px": round(kmpx, 2)})
+                    "diameter_km": s.get("diameter_km"), "km_per_px": round(kmpx, 2), "landmarks": n_land})
         print(f"{s['name']:28} {len(assets[f'{sid}.webp']) // 1024:4} KB  {kmpx:.2f} km/px")
     manifest = {"format": "kennitdeck", "version": 1, "deck": {
         "id": DECK_ID, "name": "Moon: Lunar Program Features",
