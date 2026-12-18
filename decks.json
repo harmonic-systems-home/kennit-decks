@@ -76,6 +76,30 @@
       ]
     },
     {
+      "slug": "moon-features-lunar",
+      "title": "Moon: Lunar Program Features",
+      "description": "The 90 named features of the Astronomical League's Lunar observing program, each ringed on the Moon as seen from Earth (north up) under a low morning Sun. Rendered from NASA's CGI Moon Kit (LRO colour mosaic and LOLA elevation, NASA Scientific Visualization Studio, public domain); positions from the IAU/USGS Gazetteer of Planetary Nomenclature. No AI imagery.",
+      "subjects": 90,
+      "imageReveal": true,
+      "bytes": 12375981,
+      "sha256": "95b686f2d6d05a4aff36f0ad257cf32ba3451e5fa402b4cf68e525c97992d60b",
+      "updated": "2026-12-18",
+      "previews": [
+        {
+          "file": "preview-1.webp",
+          "name": "Mare Crisium"
+        },
+        {
+          "file": "preview-2.webp",
+          "name": "Gassendi"
+        },
+        {
+          "file": "preview-3.webp",
+          "name": "Fra Mauro"
+        }
+      ]
+    },
+    {
       "slug": "mx-states-maps",
       "title": "Mexican States",
       "description": "Guess the Mexican state from its relief map; the reveal stars the capital and names its largest cities.",
